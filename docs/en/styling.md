@@ -1,7 +1,7 @@
 # Styling & Theming
 
 > **Audience:** web devs — tokens, dark mode, shell, glass system.
-Single source of truth: `packages/ui/src/styles/globals.css:1`. Imported once in `apps/web/src/main.tsx:5` as `@workspace/ui/globals.css`.
+> Single source of truth: `packages/ui/src/styles/globals.css:1`. Imported once in `apps/web/src/main.tsx:5` as `@workspace/ui/globals.css`.
 
 ## Stack
 

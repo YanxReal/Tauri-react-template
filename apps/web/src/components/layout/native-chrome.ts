@@ -162,7 +162,7 @@ function resizeEdgeAt(x: number, y: number, band: number): ResizeEdge | null {
 
 /**
  * Linux: the frameless window has **no resize grips** (the WM decorates
- * nothing). Tauri 2.12 exposes no `startResizing` either, so the app detects
+ * nothing). Tauri 2.13 exposes no `startResizing` either, so the app detects
  * the edge and Rust runs `gtk_window_begin_resize_drag` (`start_window_resize`).
  *
  * Edge cursors are ours too: with no WM frame nothing would set them.

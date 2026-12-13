@@ -19,18 +19,18 @@ Related: [`docs/en/scripts.md`](../../docs/en/scripts.md) (flags reference),
 
 ## 📋 Inventory
 
-| Script | Purpose |
-|---|---|
-| Skill `.claude/skills/linux-build/` | **Linux bundles over SSH** (the only Linux path: Docker box on macOS/Windows). SSH-only — rsync sync without `.git` (no clone), never manages the container. Script: `.claude/skills/linux-build/scripts/linux-build.sh`; profiles `--release`/`--debug` (debug = `--no-bundle`), extras `--dev`, `--run`, `--verify` (assistant shot/ocr), `--fetch`, `--logs`, `--stop` |
-| `scripts/build-windows.sh` | Windows x64 cross-compile from macOS/Linux (`cargo-xwin` + NSIS) |
-| `scripts/Xcode/apple-xcode.sh` | Regenerates `src-tauri/gen/apple` (vendored CLI init, branding-aware); `--build` also compiles iOS sim + macOS host |
-| `scripts/Android/android-autogen.sh` | Regenerates `src-tauri/gen/android` (vendored CLI init, branding-aware, Linux/Win/macOS + `.cmd`); `--build` also compiles the debug APK |
-| Skill `.claude/skills/tauri-cli-rebase/` | Rebase the vendored `tauri-cli` — re-applies the 5 local modifications (MOD-1..MOD-5) semantically onto a new stock version (`.claude/skills/tauri-cli-rebase/references/mods.md`) |
-| `scripts/Xcode/xcode-dev.command` | Unified dev helper — `server` (visible Vite `:1420` + HMR, default) or `parent` (`tauri ios dev --open` full-IPC) |
-| `scripts/install-skills.sh` (+ `.cmd`) | Installs all project agent skills; `.cmd` is the Windows launcher (runs the `.sh` via Git Bash) |
-| `scripts/branding-update.sh` | `make rebrand` — propagates `branding.json` identity everywhere (configs, Cargo/package, index.html title/og, favicon from the master) |
-| `scripts/check-docs-parity.sh` / `scripts/check-agents-anchors.sh` | `make check-docs` guards: EN/ES mirror (files, structure, router, i18n interpolation) + `file:line` anchor drift |
-| `scripts/mobile/icon-composite.swift` / `icon-flat.swift` | Compose the iOS 1024 marketing icons from the master / generate neutral template placeholders |
+| Script                                                             | Purpose                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill `.claude/skills/linux-build/`                                | **Linux bundles over SSH** (the only Linux path: Docker box on macOS/Windows). SSH-only — rsync sync without `.git` (no clone), never manages the container. Script: `.claude/skills/linux-build/scripts/linux-build.sh`; profiles `--release`/`--debug` (debug = `--no-bundle`), extras `--dev`, `--run`, `--verify` (assistant shot/ocr), `--fetch`, `--logs`, `--stop` |
+| `scripts/build-windows.sh`                                         | Windows x64 cross-compile from macOS/Linux (`cargo-xwin` + NSIS)                                                                                                                                                                                                                                                                                                          |
+| `scripts/Xcode/apple-xcode.sh`                                     | Regenerates `src-tauri/gen/apple` (vendored CLI init, branding-aware); `--build` also compiles iOS sim + macOS host                                                                                                                                                                                                                                                       |
+| `scripts/Android/android-autogen.sh`                               | Regenerates `src-tauri/gen/android` (vendored CLI init, branding-aware, Linux/Win/macOS + `.cmd`); `--build` also compiles the debug APK                                                                                                                                                                                                                                  |
+| Skill `.claude/skills/tauri-cli-rebase/`                           | Rebase the vendored `tauri-cli` — re-applies the 5 local modifications (MOD-1..MOD-5) semantically onto a new stock version (`.claude/skills/tauri-cli-rebase/references/mods.md`)                                                                                                                                                                                        |
+| `scripts/Xcode/xcode-dev.command`                                  | Unified dev helper — `server` (visible Vite `:1420` + HMR, default) or `parent` (`tauri ios dev --open` full-IPC)                                                                                                                                                                                                                                                         |
+| `scripts/install-skills.sh` (+ `.cmd`)                             | Installs all project agent skills; `.cmd` is the Windows launcher (runs the `.sh` via Git Bash)                                                                                                                                                                                                                                                                           |
+| `scripts/branding-update.sh`                                       | `make rebrand` — propagates `branding.json` identity everywhere (configs, Cargo/package, index.html title/og, favicon from the master)                                                                                                                                                                                                                                    |
+| `scripts/check-docs-parity.sh` / `scripts/check-agents-anchors.sh` | `make check-docs` guards: EN/ES mirror (files, structure, router, i18n interpolation) + `file:line` anchor drift                                                                                                                                                                                                                                                          |
+| `scripts/mobile/icon-composite.swift` / `icon-flat.swift`          | Compose the iOS 1024 marketing icons from the master / generate neutral template placeholders                                                                                                                                                                                                                                                                             |
 
 Supporting build inputs (not scripts, but part of the system):
 
@@ -40,16 +40,16 @@ Supporting build inputs (not scripts, but part of the system):
 
 ## 🔨 Build per OS
 
-| Script | Does |
-|---|---|
+| Script                                              | Does                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `.claude/skills/linux-build/scripts/linux-build.sh` | Linux bundles plus compile/launch/verify. **SSH-only** (`--remote [HOST]`); `--release`/`--debug` (debug = `--no-bundle`), `--verify` (assistant windows/shot/ocr + PNG to `dist-linux/`), extras `--dev`, `--run`, `--fetch`, `--logs`, `--stop`. Full flags: `docs/en/scripts.md`. |
-| `scripts/build-windows.sh` | Windows x64 cross-compile from macOS/Linux (`cargo-xwin` + NSIS). One-time setup: `brew install llvm lld makensis`, `cargo install cargo-xwin --locked`, `rustup target add x86_64-pc-windows-msvc`. MSI/WiX needs a Windows host. |
+| `scripts/build-windows.sh`                          | Windows x64 cross-compile from macOS/Linux (`cargo-xwin` + NSIS). One-time setup: `brew install llvm lld makensis`, `cargo install cargo-xwin --locked`, `rustup target add x86_64-pc-windows-msvc`. MSI/WiX needs a Windows host.                                                   |
 
 ## 📱 Xcode unified (iOS + macOS in ONE target)
 
 The source of truth for the Xcode project is the template:
 
-    src-tauri/vendor/tauri-cli-2.12.0/templates/mobile/ios/
+    src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios/
 
 `src-tauri/gen/apple` regenerates **entirely** from it (gitignored, does NOT persist):
 
@@ -157,7 +157,7 @@ Without a team configured the grep must return nothing (manual pick).
 ## 🧰 CLI
 
 The `cargo-tauri` for iOS flows is built from the vendored
-`tauri-cli 2.12.0` (stock + 3 local tweaks: standalone fallback, `_Apple`
+`tauri-cli 2.13.0` (stock + 3 local tweaks: standalone fallback, `_Apple`
 target — see `.claude/skills/tauri-cli-rebase/references/mods.md`):
 
 ```bash
@@ -168,8 +168,8 @@ cargo tauri ios dev "iPhone 18 Pro"
 For one-off stock operations (no local tweaks needed):
 
 ```bash
-pnpm dlx @tauri-apps/cli@2.12.0 ios build --target aarch64-sim --debug
-pnpm dlx @tauri-apps/cli@2.12.0 android build --debug --target aarch64
+pnpm dlx @tauri-apps/cli@2.13.0 ios build --target aarch64-sim --debug
+pnpm dlx @tauri-apps/cli@2.13.0 android build --debug --target aarch64
 ```
 
 ### Hot reload (full IPC) — `tauri ios dev`

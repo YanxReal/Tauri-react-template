@@ -43,42 +43,42 @@
 
 Plantilla pública para publicar una **app desktop + móvil con sensación nativa** desde un solo código React. Cada ventana se dibuja por SO (traffic lights Overlay en macOS, frameless + Snap Layouts en Windows, frameless en Linux, target Xcode unificado iOS/macOS, emulador Android), con la matriz completa cubierta por docs, checks y scripts.
 
-| | |
-|---|---|
-| 🖥️ **Cinco targets** | macOS, Windows, Linux, iOS, Android desde un solo código |
-| 📐 **Chrome nativo** | Titlebar de 44px dibujada por la app en Win/Linux, lights Overlay en macOS |
-| 🌐 **Bilingüe** | UI (i18next EN/ES) + `docs/en` + `docs/es` espejados + regla de paridad |
+|                           |                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| 🖥️ **Cinco targets**      | macOS, Windows, Linux, iOS, Android desde un solo código                       |
+| 📐 **Chrome nativo**      | Titlebar de 44px dibujada por la app en Win/Linux, lights Overlay en macOS     |
+| 🌐 **Bilingüe**           | UI (i18next EN/ES) + `docs/en` + `docs/es` espejados + regla de paridad        |
 | 🤖 **Lista para agentes** | Contrato `AGENTS.md`: invariantes, checklist de paridad, gates de verificación |
-| 🧰 **Con herramientas** | Dev con Make, caja Linux por SSH, script de regen de Xcode, CI semanal |
+| 🧰 **Con herramientas**   | Dev con Make, caja Linux por SSH, script de regen de Xcode, CI semanal         |
 
 ---
 
 ## ✨ Características
 
-- **React 19.3 + Vite 8.3 + TypeScript 7.0 (estricto)**, Tailwind v4.3, Biome 2.5, Vitest 5 + Testing Library, monorepo Turborepo 2.11 (`apps/*`, `packages/*`).
+- **React 19.3 + Vite 8.4 + TypeScript 7.0 (estricto)**, Tailwind v4.3, Biome 2.6, Vitest 5 + Testing Library, monorepo Turborepo 2.11 (`apps/*`, `packages/*`).
 - **Design system** (`packages/ui`): 45 componentes shadcn + liquid-glass einui (`glass-*`), tokens OKLCH, Inter Variable.
 - **i18n**: `i18next` + detector de navegador + caché `localStorage`, `en.json`/`es.json`, el toggle del header sincroniza `document.documentElement.lang`.
 - **Semántica HTML5**: landmarks, skip link, nav etiquetada — con tests (`App.test.tsx`).
 - **Backend Tauri v2**: comandos `greet` / `platform_info` / `start_window_resize` / `window_effects_set`, `plugin-opener`, `prevent-default` (`Flags::debug()`).
 - **Efecto cristal**: toggle de translucidez nativa (vibrancy en macOS, Mica en Windows), independiente de las glass cards; forzado a OFF en Linux.
-- **Target Xcode unificado iOS + macOS** (`tauri-react-template_Apple`): configs debug / release, auto-inyección de `DEVELOPMENT_TEAM`, CLI 2.12.0 vendoreada + retoques documentados (`.claude/skills/tauri-cli-rebase/references/mods.md`).
+- **Target Xcode unificado iOS + macOS** (`tauri-react-template_Apple`): configs debug / release, auto-inyección de `DEVELOPMENT_TEAM`, CLI 2.13.0 vendoreada + retoques documentados (`.claude/skills/tauri-cli-rebase/references/mods.md`).
 
 ---
 
 ## 📦 Requisitos
 
-| Dependencia | Versión | Instalación | Requerida |
-|---|---|---|---|
-| **Node.js** | ≥ 24 | `nvm use` / nodejs.org | ✅ |
-| **pnpm** | ≥ 10 | `corepack enable && corepack prepare pnpm@latest --activate` | ✅ |
-| **Rust** | estable 1.85+ | `rustup` (o `rust` de Homebrew) | ✅ |
-| **targets rustup** | triples iOS/Android | `rustup show` (`rust-toolchain.toml`) | ◻️ solo móvil |
-| **Xcode** | 26+ | App Store | ◻️ builds iOS/macOS |
-| **cargo-tauri (CLI vendoreado)** | 2.12.0 | `make install-tauri-cli` | ◻️ gen Xcode/Android |
-| **Android SDK** | cmdline-tools + emulator + imagen arm64 | Android Studio | ◻️ solo Android |
-| **cargo-xwin + LLVM** | latest | `cargo install cargo-xwin --locked`, `brew install llvm lld` | ◻️ cross-compile Windows |
-| **Docker** | Desktop 4.x | — | ◻️ solo caja Linux |
-| **cargo-tauri 2.12.0** | vendoreado + retoques | `make install-tauri-cli` | ◻️ flujos iOS |
+| Dependencia                      | Versión                                 | Instalación                                                  | Requerida                |
+| -------------------------------- | --------------------------------------- | ------------------------------------------------------------ | ------------------------ |
+| **Node.js**                      | ≥ 24                                    | `nvm use` / nodejs.org                                       | ✅                       |
+| **pnpm**                         | ≥ 10                                    | `corepack enable && corepack prepare pnpm@latest --activate` | ✅                       |
+| **Rust**                         | estable 1.92+                           | `rustup` (o `rust` de Homebrew)                              | ✅                       |
+| **targets rustup**               | triples iOS/Android                     | `rustup show` (`rust-toolchain.toml`)                        | ◻️ solo móvil            |
+| **Xcode**                        | 26+                                     | App Store                                                    | ◻️ builds iOS/macOS      |
+| **cargo-tauri (CLI vendoreado)** | 2.13.0                                  | `make install-tauri-cli`                                     | ◻️ gen Xcode/Android     |
+| **Android SDK**                  | cmdline-tools + emulator + imagen arm64 | Android Studio                                               | ◻️ solo Android          |
+| **cargo-xwin + LLVM**            | latest                                  | `cargo install cargo-xwin --locked`, `brew install llvm lld` | ◻️ cross-compile Windows |
+| **Docker**                       | Desktop 4.x                             | —                                                            | ◻️ solo caja Linux       |
+| **cargo-tauri 2.13.0**           | vendoreado + retoques                   | `make install-tauri-cli`                                     | ◻️ flujos iOS            |
 
 > Nota solo-Windows: el bundler MSI/WiX y la firma del instalador necesitan un host Windows; desde macOS/Linux usa `--bundles nsis`.
 
@@ -87,11 +87,11 @@ Plantilla pública para publicar una **app desktop + móvil con sensación nativ
 El SO desde el que desarrollas decide qué puedes distribuir — el webview y los bundlers
 son por plataforma, y **iOS requiere Xcode (solo macOS)**. Es decir:
 
-| Compilas en → produces | macOS | Windows | Linux | **iOS** | **Android** |
-|---|---|---|---|---|---|
-| **macOS** (Apple Silicon) | ✅ nativo | ⚠️ cross (`cargo-xwin`) | ❌ caja Linux | ✅ solo en macOS | ✅ |
-| **Windows** | ❌ | ✅ nativo | ❌ | ❌ sin iOS (sin Xcode) | ✅ |
-| **Linux** | ❌ | ⚠️ cross (`cargo-xwin`) | ✅ nativo | ❌ sin iOS (sin Xcode) | ✅ |
+| Compilas en → produces    | macOS     | Windows                 | Linux         | **iOS**                | **Android** |
+| ------------------------- | --------- | ----------------------- | ------------- | ---------------------- | ----------- |
+| **macOS** (Apple Silicon) | ✅ nativo | ⚠️ cross (`cargo-xwin`) | ❌ caja Linux | ✅ solo en macOS       | ✅          |
+| **Windows**               | ❌        | ✅ nativo               | ❌            | ❌ sin iOS (sin Xcode) | ✅          |
+| **Linux**                 | ❌        | ⚠️ cross (`cargo-xwin`) | ✅ nativo     | ❌ sin iOS (sin Xcode) | ✅          |
 
 - Solo **macOS** compila iOS (Xcode); Windows/Linux no pueden.
 - **macOS** y **Linux** desktop se compilan solo en su propio SO; un dev de macOS usa la
@@ -113,9 +113,9 @@ Clonar también funciona:
 
 ```bash
 # 0. Toolchain
-node --version   # v24.x
+node --version   # v26.x
 pnpm --version   # 10.x
-rustc --version  # 1.85+
+rustc --version  # 1.92+
 
 # 1. Clonar + instalar
 git clone https://github.com/YanxReal/Tauri-react-template.git
@@ -165,7 +165,7 @@ La versión en la que estás se guarda en `TEMPLATE_VERSION` en la raíz del rep
 │   ├── src/lib.rs           # comandos + setup por SO
 │   ├── capabilities/        # default.json + windows.json
 │   ├── tauri.conf.json      # base (se fusiona con tauri.{os}.conf.json)
-│   ├── vendor/              # tauri-cli 2.12.0 + templates (ver .claude/skills/tauri-cli-rebase/references/mods.md)
+│   ├── vendor/              # tauri-cli 2.13.0 + templates (ver .claude/skills/tauri-cli-rebase/references/mods.md)
 │   └── Info.plist           # plantilla para macOS + iOS
 ├── scripts/                 # Xcode/, Android/, build-windows.sh, ...
 ├── docs/en + docs/es        # docs espejadas (regla de paridad)
@@ -187,13 +187,13 @@ La versión en la que estás se guarda en `TEMPLATE_VERSION` en la raíz del rep
 
 Una única titlebar de 44px dibujada por la app (banda de arrastre + caption buttons) en Win/Linux; chrome nativo en el resto:
 
-| SO | Marco | Esquinas | Resize | Notas |
-|---|---|---|---|---|
-| **macOS** | `titleBarStyle: Overlay`, `hiddenTitle` | nativas | nativo + fix HuLa de 3 mecanismos para traffic lights | banda de 52px, dots en `17.5/39.5/61.5` |
-| **Windows** | frameless + `tauri-plugin-decorum` | `DWMWCP_ROUND` | nativo (`WM_NCHITTEST`) | Snap Layouts al hover de maximizar (620 ms) |
-| **Linux** | frameless, opaco | **cuadradas por diseño** | borde de 8px de la app → `begin_resize_drag` | glass OFF (veto WebKitGTK) |
-| **iOS** | target unificado `_Apple` | — | — | sim con `cargo tauri`, físico con `--host` |
-| **Android** | emulador AVD | — | — | `make dev-android-emulator` |
+| SO          | Marco                                   | Esquinas                 | Resize                                                | Notas                                       |
+| ----------- | --------------------------------------- | ------------------------ | ----------------------------------------------------- | ------------------------------------------- |
+| **macOS**   | `titleBarStyle: Overlay`, `hiddenTitle` | nativas                  | nativo + fix HuLa de 3 mecanismos para traffic lights | banda de 52px, dots en `17.5/39.5/61.5`     |
+| **Windows** | frameless + `tauri-plugin-decorum`      | `DWMWCP_ROUND`           | nativo (`WM_NCHITTEST`)                               | Snap Layouts al hover de maximizar (620 ms) |
+| **Linux**   | frameless, opaco                        | **cuadradas por diseño** | borde de 8px de la app → `begin_resize_drag`          | glass OFF (veto WebKitGTK)                  |
+| **iOS**     | target unificado `_Apple`               | —                        | —                                                     | sim con `cargo tauri`, físico con `--host`  |
+| **Android** | emulador AVD                            | —                        | —                                                     | `make dev-android-emulator`                 |
 
 Detalle: [`docs/es/native-feel.md`](docs/es/native-feel.md) · [`docs/es/mobile.md`](docs/es/mobile.md) · [`docs/es/tauri.md`](docs/es/tauri.md)
 
@@ -203,16 +203,16 @@ Detalle: [`docs/es/native-feel.md`](docs/es/native-feel.md) · [`docs/es/mobile.
 
 Todo vive en env / vars de `Makefile` / ficheros estilo `.env` (nada hardcodeado):
 
-| Variable | Default | Descripción |
-|---|---|---|
-| `DEVELOPMENT_TEAM` / `scripts/.team-id` | — (manual en Xcode) | team de firma iOS, inyectado al regenerar |
-| `CARGO_TAURI` | `cargo-tauri` vendoreado (`~/.cargo/bin`) | CLI para init/build móvil (vía `make install-tauri-cli`) |
-| `IOS_DEVICE` | `iPhone 18 Pro` | selector de simulador/dispositivo |
-| `IOS_DEV_HOST` | autodetección link-local | host dev para iPhone físico (USB) |
-| `ANDROID_AVD` / `ANDROID_DEVICE` | `Resizable_Experimental` | emulador + device objetivo (nombre adb/AVD) |
-| `ANDROID_HOME` | `~/Library/Android/sdk` | ubicación del SDK |
-| `LINUX_BUILD_REMOTE` / `LINUX_BUILD_DIR` | `ubuntu-arm` / `/workspace/Tauri-react-template` | caja Linux de build por SSH ([Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker)) |
-| `APPLE_SIGNING_IDENTITY` / `src-tauri/keys/macos-signing-identity.txt` | — (opcional) | identidad estable de firma macOS |
+| Variable                                                               | Default                                          | Descripción                                                                                      |
+| ---------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `DEVELOPMENT_TEAM` / `scripts/.team-id`                                | — (manual en Xcode)                              | team de firma iOS, inyectado al regenerar                                                        |
+| `CARGO_TAURI`                                                          | `cargo-tauri` vendoreado (`~/.cargo/bin`)        | CLI para init/build móvil (vía `make install-tauri-cli`)                                         |
+| `IOS_DEVICE`                                                           | `iPhone 18 Pro`                                  | selector de simulador/dispositivo                                                                |
+| `IOS_DEV_HOST`                                                         | autodetección link-local                         | host dev para iPhone físico (USB)                                                                |
+| `ANDROID_AVD` / `ANDROID_DEVICE`                                       | `Resizable_Experimental`                         | emulador + device objetivo (nombre adb/AVD)                                                      |
+| `ANDROID_HOME`                                                         | `~/Library/Android/sdk`                          | ubicación del SDK                                                                                |
+| `LINUX_BUILD_REMOTE` / `LINUX_BUILD_DIR`                               | `ubuntu-arm` / `/workspace/Tauri-react-template` | caja Linux de build por SSH ([Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker)) |
+| `APPLE_SIGNING_IDENTITY` / `src-tauri/keys/macos-signing-identity.txt` | — (opcional)                                     | identidad estable de firma macOS                                                                 |
 
 > Tras editar, los flujos son por target (`make restart`, scripts de regen); en runtime solo se leen claves `localStorage` de tema/i18n.
 
@@ -279,15 +279,15 @@ Y testear **scroll + click + no-zoom** en un bundle real por SO (`pnpm tauri:bui
 
 ## 💾 Datos y persistencia
 
-| Ruta | Tipo | Propósito |
-|---|---|---|
-| `src-tauri/gen/` | autogen (gitignored) | proyectos Xcode/Android — regenerable, no editar |
-| `src-tauri/target/` | build (gitignored) | salida de cargo (incl. `target/tauri-cli/`) |
-| `node_modules/`, `dist/` | build (gitignored) | deps + bundles |
-| `dist-linux/` | traído (gitignored) | bundles copiados de vuelta desde la caja Linux |
-| `scripts/.team-id` | local (gitignored) | Team ID persistente de Apple |
-| volúmenes Docker `tauri-*` | volúmenes con nombre | cachés cargo/pnpm de la caja Linux mínima |
-| [Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker) | repo aparte | caja Linux actual (Ubuntu 26.04 + Cinnamon 6.4 en X11/Xvfb, toolchain Tauri) — proyecto en `/workspace/Tauri-react-template` |
+| Ruta                                                               | Tipo                 | Propósito                                                                                                                    |
+| ------------------------------------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src-tauri/gen/`                                                   | autogen (gitignored) | proyectos Xcode/Android — regenerable, no editar                                                                             |
+| `src-tauri/target/`                                                | build (gitignored)   | salida de cargo (incl. `target/tauri-cli/`)                                                                                  |
+| `node_modules/`, `dist/`                                           | build (gitignored)   | deps + bundles                                                                                                               |
+| `dist-linux/`                                                      | traído (gitignored)  | bundles copiados de vuelta desde la caja Linux                                                                               |
+| `scripts/.team-id`                                                 | local (gitignored)   | Team ID persistente de Apple                                                                                                 |
+| volúmenes Docker `tauri-*`                                         | volúmenes con nombre | cachés cargo/pnpm de la caja Linux mínima                                                                                    |
+| [Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker) | repo aparte          | caja Linux actual (Ubuntu 26.04 + Cinnamon 6.4 en X11/Xvfb, toolchain Tauri) — proyecto en `/workspace/Tauri-react-template` |
 
 Los volúmenes de la caja viven en el compose de Ubuntu-arm-docker (`admin-home`, `ssh-host-keys`); este repo no tiene target destroy.
 
@@ -307,15 +307,15 @@ Los volúmenes de la caja viven en el compose de Ubuntu-arm-docker (`admin-home`
 
 ## 🆘 Solución de problemas
 
-| Síntoma | Arreglo |
-|---|---|
-| Terminal garbled (`35;22;36M`) | Usa `make dev` (Vite directo, sin TUI de Turbo); `reset` para recuperar |
-| Traffic lights saltan en resize | Revisa el trío HuLa (`lib.rs:205/331` + poll 60 fps) + config Overlay |
+| Síntoma                                  | Arreglo                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Terminal garbled (`35;22;36M`)           | Usa `make dev` (Vite directo, sin TUI de Turbo); `reset` para recuperar                    |
+| Traffic lights saltan en resize          | Revisa el trío HuLa (`lib.rs:205/331` + poll 60 fps) + config Overlay                      |
 | Sin caption buttons / Snap Layouts (Win) | Revisa resolve de `platform` + permisos `default.json` + permiso decorum en `windows.json` |
-| Glitches amarillos / RAM en Linux | El glass sigue en OFF (veto); mantén `WEBKIT_DISABLE_DMABUF_RENDERER=1` |
-| Puerto 1420 ocupado | Mata el Vite suelto antes de un build dev |
-| Falla `pnpm install` | Node ≥ 24 + pnpm ≥ 10 (`package.json:engines`) |
-| iOS `EBADARCH` / mismatch de arch | `make install-tauri-cli` y luego `cargo tauri` (no `pnpm tauri`) |
+| Glitches amarillos / RAM en Linux        | El glass sigue en OFF (veto); mantén `WEBKIT_DISABLE_DMABUF_RENDERER=1`                    |
+| Puerto 1420 ocupado                      | Mata el Vite suelto antes de un build dev                                                  |
+| Falla `pnpm install`                     | Node ≥ 24 + pnpm ≥ 10 (`package.json:engines`)                                             |
+| iOS `EBADARCH` / mismatch de arch        | `make install-tauri-cli` y luego `cargo tauri` (no `pnpm tauri`)                           |
 
 Tabla completa: [`docs/es/troubleshooting.md`](docs/es/troubleshooting.md)
 
@@ -324,7 +324,7 @@ Tabla completa: [`docs/es/troubleshooting.md`](docs/es/troubleshooting.md)
 ## 🗺️ Roadmap
 
 Este roadmap solo anuncia **valor futuro para la plantilla** — nada de backlog
-operativo. Habla de lo que el *punto de partida* de tu proyecto ofrecerá a
+operativo. Habla de lo que el _punto de partida_ de tu proyecto ofrecerá a
 continuación. Lo ya entregado vive en el changelog.
 
 ### Fase A — Listos para v3 (ahora → Tauri v3 estable)
@@ -371,21 +371,21 @@ El ítem estrella. La plantilla migra a v3 como un único cambio coherente:
 
 Las guías completas están en [`docs/es/`](docs/es/README.md) (espejo: [`docs/en/`](docs/en/README.md)) — mismas páginas, mismo orden, ambos idiomas:
 
-| Doc | Audiencia | Contenido |
-|---|---|---|
-| [Primeros pasos](docs/es/getting-started.md) | Todos | Requisitos, instalación, primera ejecución, builds |
-| [Arquitectura](docs/es/architecture.md) | Nuevos contribuidores | Mapa del monorepo, entry points, capas de config |
-| [Frontend](docs/es/frontend.md) | Devs web | App shell, providers, shadcn, convenciones |
-| [Backend Tauri](docs/es/tauri.md) | Devs Rust | Comandos, setup por SO, plugins |
-| [Estilos](docs/es/styling.md) | Devs web | Tokens, modo oscuro, shell, sistema glass |
-| [i18n](docs/es/i18n.md) | Devs web | Locales, toggle, añadir idiomas |
-| [Móvil](docs/es/mobile.md) | Devs iOS/Android | Target Xcode, configs, emulador |
-| [Sensación nativa](docs/es/native-feel.md) | Trabajo de ventana | Chrome por SO, guards, vibrancy, scrollbars |
-| [Scripts](docs/es/scripts.md) | Todos | `package.json`, Makefile, scripts de build, CI |
-| [Testing](docs/es/testing.md) | Todos | Unitarios, Rust, matriz manual por SO |
-| [Solución de problemas](docs/es/troubleshooting.md) | ¿Atascado? | Tablas síntoma → arreglo |
-| [Contribuir](docs/es/contributing.md) | Contribuidores | Convenciones, paridad, gates |
-| [Changelog](docs/es/changelog.md) | Curiosos | Evolución completa, commit a commit |
+| Doc                                                 | Audiencia             | Contenido                                          |
+| --------------------------------------------------- | --------------------- | -------------------------------------------------- |
+| [Primeros pasos](docs/es/getting-started.md)        | Todos                 | Requisitos, instalación, primera ejecución, builds |
+| [Arquitectura](docs/es/architecture.md)             | Nuevos contribuidores | Mapa del monorepo, entry points, capas de config   |
+| [Frontend](docs/es/frontend.md)                     | Devs web              | App shell, providers, shadcn, convenciones         |
+| [Backend Tauri](docs/es/tauri.md)                   | Devs Rust             | Comandos, setup por SO, plugins                    |
+| [Estilos](docs/es/styling.md)                       | Devs web              | Tokens, modo oscuro, shell, sistema glass          |
+| [i18n](docs/es/i18n.md)                             | Devs web              | Locales, toggle, añadir idiomas                    |
+| [Móvil](docs/es/mobile.md)                          | Devs iOS/Android      | Target Xcode, configs, emulador                    |
+| [Sensación nativa](docs/es/native-feel.md)          | Trabajo de ventana    | Chrome por SO, guards, vibrancy, scrollbars        |
+| [Scripts](docs/es/scripts.md)                       | Todos                 | `package.json`, Makefile, scripts de build, CI     |
+| [Testing](docs/es/testing.md)                       | Todos                 | Unitarios, Rust, matriz manual por SO              |
+| [Solución de problemas](docs/es/troubleshooting.md) | ¿Atascado?            | Tablas síntoma → arreglo                           |
+| [Contribuir](docs/es/contributing.md)               | Contribuidores        | Convenciones, paridad, gates                       |
+| [Changelog](docs/es/changelog.md)                   | Curiosos              | Evolución completa, commit a commit                |
 
 Regla de paridad: cada página `es/` tiene su espejo `en/` idéntico en estructura (`AGENTS.md` §3).
 

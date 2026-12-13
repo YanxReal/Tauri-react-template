@@ -33,9 +33,10 @@ Windows is frameless (`tauri.windows.conf.json:12` → `decorations: false`) and
 
 **Symptom:** the Windows build shows the classic scrollbar (grey gutter + up/down arrow buttons) at the window edge, and the header stops ~12px short of the right border, pushing the caption buttons inwards.
 
-**Cause:** `.app-shell` used to be the scroll container, so the scrollbar belonged to the *shell* (header + content) instead of the content, and WebView2 was drawing the default (non-overlay) bar.
+**Cause:** `.app-shell` used to be the scroll container, so the scrollbar belonged to the _shell_ (header + content) instead of the content, and WebView2 was drawing the default (non-overlay) bar.
 
 **Fix (two parts, both required):**
+
 1. `tauri.windows.conf.json:13` → `scrollBarStyle: "fluentOverlay"` so WebView2 draws the Fluent **overlay** scrollbar (thin, auto-hiding, floating over the content). Needs WebView2 Runtime >= 125.0.2535.41.
 2. `.app-scroll` (`globals.css:250`, `apps/web/src/App.tsx:46`) is the only scroller and wraps `main` + `Footer` only, so the header stays outside it.
 
@@ -67,7 +68,7 @@ Requires `rust-toolchain.toml` targets installed (`rustup show`). Without Xcode,
 
 ## `tauri ios dev` EBADARCH / MIInstallerErrorDomain 15
 
-Xcode lists simulators via `devicectl` — `cargo-mobile2` before 0.22.5 installed them with `-sdk iphoneos` → arch mismatch. The vendored CLI 2.12.0 already requires `cargo-mobile2 ^0.22.5` (official Xcode 27 fix).
+Xcode lists simulators via `devicectl` — `cargo-mobile2` before 0.22.5 installed them with `-sdk iphoneos` → arch mismatch. The vendored CLI 2.13.0 already requires `cargo-mobile2 ^0.23.0` (official Xcode 27 fix).
 
 ```bash
 make install-tauri-cli

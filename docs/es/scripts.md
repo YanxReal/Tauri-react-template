@@ -6,41 +6,41 @@
 
 `package.json:11`:
 
-| Comando | Ejecuta |
-|---------|---------|
-| `pnpm dev` | `turbo dev` (web, TUI) |
-| `pnpm build` | `turbo build` |
-| `pnpm lint` | `biome check .` |
-| `pnpm lint:fix` | `biome check --write .` |
-| `pnpm format` / `pnpm format:check` | igual que lint (Biome también formatea) |
-| `pnpm typecheck` | `turbo typecheck` |
-| `pnpm test` | `turbo test` (vitest) |
-| `pnpm tauri` | `tauri` (passthrough CLI) |
-| `pnpm tauri:dev` / `pnpm tauri:build` | `tauri dev` / `tauri build` |
+| Comando                               | Ejecuta                                 |
+| ------------------------------------- | --------------------------------------- |
+| `pnpm dev`                            | `turbo dev` (web, TUI)                  |
+| `pnpm build`                          | `turbo build`                           |
+| `pnpm lint`                           | `biome check .`                         |
+| `pnpm lint:fix`                       | `biome check --write .`                 |
+| `pnpm format` / `pnpm format:check`   | igual que lint (Biome también formatea) |
+| `pnpm typecheck`                      | `turbo typecheck`                       |
+| `pnpm test`                           | `turbo test` (vitest)                   |
+| `pnpm tauri`                          | `tauri` (passthrough CLI)               |
+| `pnpm tauri:dev` / `pnpm tauri:build` | `tauri dev` / `tauri build`             |
 
 `Makefile`:
 
-| Target | Efecto |
-|--------|--------|
-| `make dev` | `tauri dev` (desktop), respeta `APPLE_SIGNING_IDENTITY` |
-| `make dev:web` | `pnpm --filter web dev` |
-| `make dev:ios` | `pnpm tauri ios dev "iPhone 18 Pro"` (sim, usa `IOS_DEVICE`) |
-| `make dev-ios-physical` | `cargo tauri ios dev "iPhone 18 Pro" --host $(IOS_DEV_HOST)` (necesita `make install-tauri-cli`) |
-| `make dev-android-emulator` | arranca `$ANDROID_AVD` + `tauri android dev --target $ANDROID_TARGET` |
-| `make gen-apple` | `scripts/Xcode/apple-xcode.sh` — regen `gen/apple` (init del CLI vendoreado, branding-aware) |
-| `make gen-android` | `scripts/Android/android-autogen.sh` — regen `gen/android` (init del CLI vendoreado, branding-aware, Linux/Win/macOS) |
-| `make build-linux` | **skill linux-build**: sync (rsync, sin `.git`) + build debug rápido + run + verificación `assistant` en `ubuntu-arm` (`LINUX_REMOTE`/`LINUX_DIR` lo cambian) |
-| `make linux-release` | ídem, bundle release (deb) + fetch a `./dist-linux` (`LINUX_BUNDLES` cambia la lista) |
-| `make build-windows` | `scripts/build-windows.sh --debug` (cargo-xwin; `WINDOWS_BUNDLES`/`WINDOWS_EXTRA` lo cambian) |
-| `make dev-linux` | skill linux-build `--remote --dev` (hot reload en la caja) |
-| `make linux-logs` / `make linux-stop` | sigue / mata el dev server o la app en remoto |
-| `make install-tauri-cli` | Compila `src-tauri/vendor/tauri-cli-2.12.0` (2.12.0 stock + 3 retoques: fallback standalone, target `_Apple`) → `~/.cargo/bin/cargo-tauri` |
-| `make install-skills` | Instala todas las agent skills del proyecto (macOS/Linux; en Windows corre `scripts\install-skills.cmd`) |
-| `make rebrand` | Propaga la identidad de `branding.json` (nombre, versión, identifier, iconos) a todos los consumidores de escritorio; avisa de regenerar `gen/` para iOS/Android |
-| `make lint` / `make build` | alias |
-| `make ci-frontend` / `make ci-rust` | los ÚNICOS puntos de entrada del CI (`.github/workflows/ci.yml` los invoca; cualquier check nuevo primero se crea como target aquí) — typecheck+lint+test+build / fmt+clippy+test |
-| `make check-docs` | guardas de mantenibilidad (locales, fuera del spec del CI): `scripts/check-docs-parity.sh` (espejo EN/ES) + `scripts/check-agents-anchors.sh` (deriva de file:line) |
-| `make help` / `make doctor` | lista comandos / revisa toolchain |
+| Target                                | Efecto                                                                                                                                                                            |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make dev`                            | `tauri dev` (desktop), respeta `APPLE_SIGNING_IDENTITY`                                                                                                                           |
+| `make dev:web`                        | `pnpm --filter web dev`                                                                                                                                                           |
+| `make dev:ios`                        | `pnpm tauri ios dev "iPhone 18 Pro"` (sim, usa `IOS_DEVICE`)                                                                                                                      |
+| `make dev-ios-physical`               | `cargo tauri ios dev "iPhone 18 Pro" --host $(IOS_DEV_HOST)` (necesita `make install-tauri-cli`)                                                                                  |
+| `make dev-android-emulator`           | arranca `$ANDROID_AVD` + `tauri android dev --target $ANDROID_TARGET`                                                                                                             |
+| `make gen-apple`                      | `scripts/Xcode/apple-xcode.sh` — regen `gen/apple` (init del CLI vendoreado, branding-aware)                                                                                      |
+| `make gen-android`                    | `scripts/Android/android-autogen.sh` — regen `gen/android` (init del CLI vendoreado, branding-aware, Linux/Win/macOS)                                                             |
+| `make build-linux`                    | **skill linux-build**: sync (rsync, sin `.git`) + build debug rápido + run + verificación `assistant` en `ubuntu-arm` (`LINUX_REMOTE`/`LINUX_DIR` lo cambian)                     |
+| `make linux-release`                  | ídem, bundle release (deb) + fetch a `./dist-linux` (`LINUX_BUNDLES` cambia la lista)                                                                                             |
+| `make build-windows`                  | `scripts/build-windows.sh --debug` (cargo-xwin; `WINDOWS_BUNDLES`/`WINDOWS_EXTRA` lo cambian)                                                                                     |
+| `make dev-linux`                      | skill linux-build `--remote --dev` (hot reload en la caja)                                                                                                                        |
+| `make linux-logs` / `make linux-stop` | sigue / mata el dev server o la app en remoto                                                                                                                                     |
+| `make install-tauri-cli`              | Compila `src-tauri/vendor/tauri-cli-2.13.0` (2.13.0 stock + 3 retoques: fallback standalone, target `_Apple`) → `~/.cargo/bin/cargo-tauri`                                        |
+| `make install-skills`                 | Instala todas las agent skills del proyecto (macOS/Linux; en Windows corre `scripts\install-skills.cmd`)                                                                          |
+| `make rebrand`                        | Propaga la identidad de `branding.json` (nombre, versión, identifier, iconos) a todos los consumidores de escritorio; avisa de regenerar `gen/` para iOS/Android                  |
+| `make lint` / `make build`            | alias                                                                                                                                                                             |
+| `make ci-frontend` / `make ci-rust`   | los ÚNICOS puntos de entrada del CI (`.github/workflows/ci.yml` los invoca; cualquier check nuevo primero se crea como target aquí) — typecheck+lint+test+build / fmt+clippy+test |
+| `make check-docs`                     | guardas de mantenibilidad (locales, fuera del spec del CI): `scripts/check-docs-parity.sh` (espejo EN/ES) + `scripts/check-agents-anchors.sh` (deriva de file:line)               |
+| `make help` / `make doctor`           | lista comandos / revisa toolchain                                                                                                                                                 |
 
 Shells por OS: **Linux → la skill `linux-build`** (`.claude/skills/linux-build/scripts/linux-build.sh`, solo SSH, ver abajo), `scripts/build-windows.sh`, `scripts/Xcode/apple-xcode.sh`, `scripts/Android/android-autogen.sh`. Iconos de la app: `branding/icon-1024.png` es el máster (`icons.master` en `branding.json`); ambos scripts móviles corren `scripts/mobile/mobile-icons-regen.sh` tras el init (`tauri icon` → `icons/` + `gen/apple` + `gen/android`, y compone el trío de marketing iOS 1024 que la CLI no toca).
 
@@ -55,18 +55,18 @@ sincroniza las fuentes por SSH con `rsync` (**sin `.git`** — la caja es un tar
 no un repo), mientras `node_modules/` y `target/` quedan cacheados en la caja, así los
 rebuilds son incrementales (segundos).
 
-| Flag | Efecto |
-|------|--------|
-| `--remote [HOST]` | caja SSH (por defecto `$LINUX_BUILD_REMOTE` o `ubuntu-arm`) |
-| `--release` / `--debug` | release (por defecto, con bundle) o debug rápido (debug = `--no-bundle` salvo que des `--bundles`) |
-| `--dev` | `tauri dev` (Vite + app, hot reload) en vez de un bundle; implica `--debug` |
-| `--run` | tras compilar, lanza la app en la sesión GUI de la caja (vía su wrapper `dev` de sesión; los runs debug auto-arrancan Vite — el binario debug carga `devUrl :1420`) |
-| `--verify` | tras `--run`: `assistant windows` + `assistant shot` + `assistant ocr` en la caja, y trae el PNG a `./dist-linux/linux-verify.png` |
-| `--bundles LIST` | `deb` (por defecto) \| `appimage` \| `rpm` \| `all` |
-| `--target ARCH` | `aarch64` \| `x86_64` \| un triple de rust (debe coincidir con la caja) |
-| `--fetch` | copia los bundles de vuelta a `./dist-linux` |
-| `--sync-only` / `--no-sync` | solo empuja las fuentes / reutiliza lo que ya hay en remoto |
-| `--logs` / `--stop` | sigue / mata el dev server o la app en remoto |
+| Flag                        | Efecto                                                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--remote [HOST]`           | caja SSH (por defecto `$LINUX_BUILD_REMOTE` o `ubuntu-arm`)                                                                                                         |
+| `--release` / `--debug`     | release (por defecto, con bundle) o debug rápido (debug = `--no-bundle` salvo que des `--bundles`)                                                                  |
+| `--dev`                     | `tauri dev` (Vite + app, hot reload) en vez de un bundle; implica `--debug`                                                                                         |
+| `--run`                     | tras compilar, lanza la app en la sesión GUI de la caja (vía su wrapper `dev` de sesión; los runs debug auto-arrancan Vite — el binario debug carga `devUrl :1420`) |
+| `--verify`                  | tras `--run`: `assistant windows` + `assistant shot` + `assistant ocr` en la caja, y trae el PNG a `./dist-linux/linux-verify.png`                                  |
+| `--bundles LIST`            | `deb` (por defecto) \| `appimage` \| `rpm` \| `all`                                                                                                                 |
+| `--target ARCH`             | `aarch64` \| `x86_64` \| un triple de rust (debe coincidir con la caja)                                                                                             |
+| `--fetch`                   | copia los bundles de vuelta a `./dist-linux`                                                                                                                        |
+| `--sync-only` / `--no-sync` | solo empuja las fuentes / reutiliza lo que ya hay en remoto                                                                                                         |
+| `--logs` / `--stop`         | sigue / mata el dev server o la app en remoto                                                                                                                       |
 
 ```bash
 make build-linux                      # sync + build debug rápido + run + verify
@@ -84,13 +84,13 @@ WebKitGTK/GTK. El sync usa `rsync` si ambos extremos lo tienen y cae a `tar` si 
 
 La caja actual es **[Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker)** (repo aparte): Ubuntu 26.04 + **Cinnamon 6.4 en X11** (Xvfb `:1`) en Docker para arm64, con noVNC, VNC nativo (multi-cliente `x11vnc`), SSH y toolchain Tauri v2 lista. Ahí es donde se compila y se mira la app ahora.
 
-| | |
-|---|---|
-| Repo | [YanxReal/Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker) (`make install`) |
-| noVNC / VNC / SSH | `http://localhost:6080/vnc.html` · `localhost:5902` · `ssh ubuntu-arm` (alias en `~/.ssh/config`, usuario `admin`, clave) |
-| Ruta del proyecto | `/workspace/Tauri-react-template` (bind `./workspace`) |
-| Lanzar apps GUI | wrapper `dev <cmd>` (inyecta `DISPLAY=:1` + `XAUTHORITY` + `DBUS_SESSION_BUS_ADDRESS`) |
-| Control para IA | CLI `assistant` — `shot`/`region` (captura X11 real), `ocr`, `click`/`type`/`key` (input `xdotool` real), `windows`/`winmove`, `record`, `wd` (GTK aislado) |
+|                   |                                                                                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repo              | [YanxReal/Ubuntu-arm-docker](https://github.com/YanxReal/Ubuntu-arm-docker) (`make install`)                                                                |
+| noVNC / VNC / SSH | `http://localhost:6080/vnc.html` · `localhost:5902` · `ssh ubuntu-arm` (alias en `~/.ssh/config`, usuario `admin`, clave)                                   |
+| Ruta del proyecto | `/workspace/Tauri-react-template` (bind `./workspace`)                                                                                                      |
+| Lanzar apps GUI   | wrapper `dev <cmd>` (inyecta `DISPLAY=:1` + `XAUTHORITY` + `DBUS_SESSION_BUS_ADDRESS`)                                                                      |
+| Control para IA   | CLI `assistant` — `shot`/`region` (captura X11 real), `ocr`, `click`/`type`/`key` (input `xdotool` real), `windows`/`winmove`, `record`, `wd` (GTK aislado) |
 
 `make build-linux` cubre todo el ciclo: sync + build debug rápido + lanzamiento en la sesión
 GUI + verificación `assistant` (lista de ventanas, captura, OCR). Más fondo: la skill
@@ -163,7 +163,7 @@ mantenedor). Husky + lint-staged siguen vigilando cada commit.
 
 ## Pines Node / pnpm
 
-- `.nvmrc` + `.node-version` — Node 24
+- `.nvmrc` + `.node-version` — Node 26
 - `.npmrc` — ajustes pnpm
 - `pnpm-lock.yaml` frozen al instalar (`--frozen-lockfile`)
 

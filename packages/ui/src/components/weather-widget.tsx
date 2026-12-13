@@ -14,12 +14,7 @@ import {
 import { GlassWidgetBase } from "./base-widget"
 
 type WeatherCondition =
-  | "sunny"
-  | "cloudy"
-  | "rainy"
-  | "snowy"
-  | "night"
-  | "night-cloudy"
+  "sunny" | "cloudy" | "rainy" | "snowy" | "night" | "night-cloudy"
 
 const WeatherIcon = ({
   condition,

@@ -28,11 +28,11 @@
     ]
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
-    "@tauri-apps/cli": "^2.12.0",
+    "@biomejs/biome": "^2.6.11",
+    "@tauri-apps/cli": "^2.13.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "turbo": "^2.11.5",
+    "lint-staged": "^17.7.0",
+    "turbo": "^2.11.14",
     "typescript": "^7.0.2"
   },
   "description": "Tauri + React + Vite template — generic multi-platform (iOS/Android/desktop) with Xcode layers",

@@ -1,4 +1,5 @@
 ---
+
 name: Bug report
 about: Reporte de bug — describe what broke / describe qué se rompió
 title: "fix: "

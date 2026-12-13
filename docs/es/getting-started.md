@@ -4,17 +4,17 @@
 
 ## Requisitos
 
-| Herramienta | Versión | Instalación | Necesaria para |
-|---|---|---|---|
-| **Node.js** | ≥ 24 | `nvm use` | todo |
-| **pnpm** | ≥ 10 | `corepack enable && corepack prepare pnpm@latest --activate` | todo |
-| **Rust** | estable 1.85+ | `rustup` (o `rust` de Homebrew) | builds desktop / móvil |
-| **targets rustup** | iOS + Android | `rustup show` (lee `rust-toolchain.toml`) | solo móvil |
-| **Xcode** | 26+ | App Store | iOS / macOS |
-| **cargo-tauri (CLI vendoreado)** | 2.12.0 | `make install-tauri-cli` | ◻️ gen Xcode/Android |
-| **Android SDK** | cmdline-tools + emulator + imagen arm64 | Android Studio | solo Android |
-| **Docker** | Desktop 4.x | — | solo caja Linux |
-| **cargo-tauri 2.12.0** | vendoreado + retoques | `make install-tauri-cli` | flujos iOS |
+| Herramienta                      | Versión                                 | Instalación                                                  | Necesaria para         |
+| -------------------------------- | --------------------------------------- | ------------------------------------------------------------ | ---------------------- |
+| **Node.js**                      | ≥ 24                                    | `nvm use`                                                    | todo                   |
+| **pnpm**                         | ≥ 10                                    | `corepack enable && corepack prepare pnpm@latest --activate` | todo                   |
+| **Rust**                         | estable 1.92+                           | `rustup` (o `rust` de Homebrew)                              | builds desktop / móvil |
+| **targets rustup**               | iOS + Android                           | `rustup show` (lee `rust-toolchain.toml`)                    | solo móvil             |
+| **Xcode**                        | 26+                                     | App Store                                                    | iOS / macOS            |
+| **cargo-tauri (CLI vendoreado)** | 2.13.0                                  | `make install-tauri-cli`                                     | ◻️ gen Xcode/Android   |
+| **Android SDK**                  | cmdline-tools + emulator + imagen arm64 | Android Studio                                               | solo Android           |
+| **Docker**                       | Desktop 4.x                             | —                                                            | solo caja Linux        |
+| **cargo-tauri 2.13.0**           | vendoreado + retoques                   | `make install-tauri-cli`                                     | flujos iOS             |
 
 `package.json:engines` fija Node + pnpm.
 
@@ -24,11 +24,11 @@ Qué targets de escritorio/móvil puede producir **cada SO de desarrollo**. Taur
 el backend contra el webview y los bundlers nativos del host, así que los límites los
 marca el SO, no el template:
 
-| Compilas en → produces | macOS | Windows | Linux | **iOS** | **Android** |
-|---|---|---|---|---|---|
-| **macOS** (Apple Silicon) | ✅ nativo | ⚠️ cross (`cargo-xwin`) | ❌ necesita caja Linux | ✅ **único lugar donde es posible** (Xcode) | ✅ |
-| **Windows** | ❌ | ✅ nativo | ❌ | ❌ **imposible** (sin Xcode) | ✅ |
-| **Linux** | ❌ | ⚠️ cross (`cargo-xwin`) | ✅ nativo | ❌ **imposible** (sin Xcode) | ✅ |
+| Compilas en → produces    | macOS     | Windows                 | Linux                  | **iOS**                                     | **Android** |
+| ------------------------- | --------- | ----------------------- | ---------------------- | ------------------------------------------- | ----------- |
+| **macOS** (Apple Silicon) | ✅ nativo | ⚠️ cross (`cargo-xwin`) | ❌ necesita caja Linux | ✅ **único lugar donde es posible** (Xcode) | ✅          |
+| **Windows**               | ❌        | ✅ nativo               | ❌                     | ❌ **imposible** (sin Xcode)                | ✅          |
+| **Linux**                 | ❌        | ⚠️ cross (`cargo-xwin`) | ✅ nativo              | ❌ **imposible** (sin Xcode)                | ✅          |
 
 Reglas clave (fuente: [`Requisitos de Tauri`](https://v2.tauri.app/start/prerequisites/)):
 

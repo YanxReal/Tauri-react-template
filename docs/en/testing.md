@@ -52,15 +52,15 @@ PATH="/opt/homebrew/opt/llvm/bin:$PATH" \
 
 Automation cannot see pixels. After the gates, verify on a **real bundle per OS** (`pnpm tauri:build`, `make build-linux` / `make linux-release` — Linux via the `linux-build` skill —, `scripts/build-windows.sh`):
 
-| Check | macOS | Windows | Linux |
-|---|---|---|---|
-| Launch, no errors | ✓ | ✓ | ✓ |
-| Drag by header band | ✓ | ✓ | ✓ |
-| Resize all edges/corners | ✓ (+live traffic lights) | ✓ | ✓ (8px app edge) |
-| Caption buttons (min/max/close) | traffic lights | ✓ + Snap hover | ✓ |
-| Scroll 0↔max, no jank | ✓ | ✓ (overlay bar) | ✓ |
-| No zoom (double-tap, Ctrl+wheel, pinch) | ✓ | ✓ | ✓ |
-| Theme toggle follows everywhere | ✓ | ✓ | ✓ (no native frame to follow) |
+| Check                                   | macOS                    | Windows         | Linux                         |
+| --------------------------------------- | ------------------------ | --------------- | ----------------------------- |
+| Launch, no errors                       | ✓                        | ✓               | ✓                             |
+| Drag by header band                     | ✓                        | ✓               | ✓                             |
+| Resize all edges/corners                | ✓ (+live traffic lights) | ✓               | ✓ (8px app edge)              |
+| Caption buttons (min/max/close)         | traffic lights           | ✓ + Snap hover  | ✓                             |
+| Scroll 0↔max, no jank                   | ✓                        | ✓ (overlay bar) | ✓                             |
+| No zoom (double-tap, Ctrl+wheel, pinch) | ✓                        | ✓               | ✓                             |
+| Theme toggle follows everywhere         | ✓                        | ✓               | ✓ (no native frame to follow) |
 
 Always test the **release** profile too: `prevent-default` (`Flags::debug()`) only blocks webview defaults there.
 

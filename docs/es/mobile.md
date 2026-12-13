@@ -6,7 +6,7 @@ La plantilla es **multiplataforma**: escritorio (macOS, Windows, Linux) **y** m�
 
 ## Fuente de verdad vs generado
 
-- **Plantilla (edita aquí):** `src-tauri/vendor/tauri-cli-2.12.0/templates/mobile/ios/` — `project.yml`, `apple.xcconfig`, entitlements, `Assets.xcassets`. Es la fuente del proyecto Xcode.
+- **Plantilla (edita aquí):** `src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios/` — `project.yml`, `apple.xcconfig`, entitlements, `Assets.xcassets`. Es la fuente del proyecto Xcode.
 - **Generado (nunca editar):** `src-tauri/gen/apple/` y `src-tauri/gen/android/` — gitignored, se regenera con los scripts autogen de abajo.
 
 Regla: **nunca toques `src-tauri/gen/`** — cualquier edición manual se pierde al regenerar.
@@ -53,10 +53,10 @@ Qué hace:
 La vieja config `hotreload` se retiró en el rebase a tauri-cli 2.12 — `debug`
 es el flujo dev/HMR ahora (consume el dev server de Vite).
 
-| Config | macOS | iOS |
-|--------|-------|-----|
-| `debug` | dev server de Vite (`apps/web`, `:1420` + HMR), sin `custom-protocol`; abre la Terminal dev cuando Vite está caído | mismo flujo: `xcode-script --configuration debug` (el fallback MOD-1 da semántica dev: `devUrl` + HMR) |
-| `release` | standalone optimizado, frontend embebido | standalone optimizado, frontend embebido |
+| Config    | macOS                                                                                                              | iOS                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `debug`   | dev server de Vite (`apps/web`, `:1420` + HMR), sin `custom-protocol`; abre la Terminal dev cuando Vite está caído | mismo flujo: `xcode-script --configuration debug` (el fallback MOD-1 da semántica dev: `devUrl` + HMR) |
+| `release` | standalone optimizado, frontend embebido                                                                           | standalone optimizado, frontend embebido                                                               |
 
 Detalles en `scripts/README.es.md:46`.
 
@@ -65,8 +65,8 @@ Detalles en `scripts/README.es.md:46`.
 Aquí hay dos CLIs — elige por flujo:
 
 ```bash
-pnpm dlx @tauri-apps/cli@2.12.0 ios build --target aarch64-sim --debug
-pnpm dlx @tauri-apps/cli@2.12.0 android build --debug --target aarch64
+pnpm dlx @tauri-apps/cli@2.13.0 ios build --target aarch64-sim --debug
+pnpm dlx @tauri-apps/cli@2.13.0 android build --debug --target aarch64
 make dev:ios            # simulador iOS (cargo tauri + simctl, sin EBADARCH)
 make dev-ios-physical   # iPhone por USB (necesita --host 169.254.x.x)
 ```
@@ -79,8 +79,8 @@ Xcode 26 lista **simuladores** como devices en `xcrun devicectl list devices --j
 
 **Fix en esta plantilla** (no en `gen`):
 
-- `cargo-mobile2 0.22.5` (crates.io, 17-08-2026) ya trae el fix de Xcode 27 oficial (`ee65fb1`: filtro de simuladores por `visibility_class` + diccionario `properties` + arranque por Device Hub) — ya no hay `[patch.crates-io]`.
-- `src-tauri/vendor/tauri-cli-2.12.0/src/mobile/` conserva 3 cambios locales sobre el 2.12.0 stock (ver la skill `tauri-cli-rebase` con su `references/mods.md` para el porqué + checklist de rebase): `fallback_options()` (builds standalone de Xcode sin proceso CLI padre), búsqueda del target `_iOS` → `_Apple` y el reemplazo simplificado de `{{app.name}}` en `project.rs`. La skill `.claude/skills/tauri-cli-rebase/` los re-aplica semánticamente sobre una versión stock nueva.
+- `cargo-mobile2 0.23.0` (crates.io; trae el fix de Xcode 27 oficial desde la 0.22.5, `ee65fb1`: filtro de simuladores por `visibility_class` + diccionario `properties` + arranque por Device Hub) — ya no hay `[patch.crates-io]`.
+- `src-tauri/vendor/tauri-cli-2.13.0/src/mobile/` conserva 3 cambios locales sobre el 2.13.0 stock (ver la skill `tauri-cli-rebase` con su `references/mods.md` para el porqué + checklist de rebase): `fallback_options()` (builds standalone de Xcode sin proceso CLI padre), búsqueda del target `_iOS` → `_Apple` y el reemplazo simplificado de `{{app.name}}` en `project.rs`. La skill `.claude/skills/tauri-cli-rebase/` los re-aplica semánticamente sobre una versión stock nueva.
 
 Instálalo una vez por clon:
 
@@ -89,9 +89,9 @@ make install-tauri-cli   # compila vendor/tauri-cli → ~/.cargo/bin/cargo-tauri
 cargo tauri ios dev "iPhone 18 Pro"
 ```
 
-`pnpm tauri ios dev` (Node CLI 2.12.0) es stock — vale para flujos de sim, pero le faltan los retoques `_Apple`/standalone, así que los flujos de dispositivo y Xcode usan `cargo tauri`.
+`pnpm tauri ios dev` (Node CLI 2.13.0) es stock — vale para flujos de sim, pero le faltan los retoques `_Apple`/standalone, así que los flujos de dispositivo y Xcode usan `cargo tauri`.
 
-> `cargo-mobile2 0.22.5` salió el 17-08-2026 con el fix de Xcode 27, así que el vendor ahora es un rebase del `tauri-cli 2.12.0` stock (que pide `cargo-mobile2 ^0.22.5`) más los 3 cambios locales de arriba — sin copia parcheada de mobile2 ni sección `[patch]`.
+> `cargo-mobile2 0.23.0` trae el fix de Xcode 27 (en upstream desde la 0.22.5), así que el vendor ahora es un rebase del `tauri-cli 2.13.0` stock (que pide `cargo-mobile2 ^0.23.0`) más los 3 cambios locales de arriba — sin copia parcheada de mobile2 ni sección `[patch]`.
 
 ### Info.plist
 
@@ -122,7 +122,7 @@ Necesario para `tauri ios dev|build`; no necesario para builds de Xcode sobre **
 
 ```bash
 make dev-android-emulator   # APK debug → emulator (aarch64)
-pnpm dlx @tauri-apps/cli@2.12.0 android build --debug --target aarch64
+pnpm dlx @tauri-apps/cli@2.13.0 android build --debug --target aarch64
 ```
 
 `ANDROID_AVD` / `ANDROID_TARGET` son vars del Makefile (`Resizable_Experimental` / `aarch64`).

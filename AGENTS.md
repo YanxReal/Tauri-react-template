@@ -17,29 +17,29 @@
 
 ## 1. Project snapshot
 
-| Layer | Detail |
-|-------|--------|
-| **Stack** | Tauri v2 (runtime 2.12, CLI 2.12) + React 19.3 + Vite 8.3 + Tailwind v4.3 (`@tailwindcss/vite`) + TypeScript 7.0 strict + Turborepo 2.11 + Biome 2.5 + Vitest 5 + i18next (EN/ES). Rust stable 1.85+, `window-vibrancy 0.8`, `tauri-plugin-prevent-default`, `plugin-opener`. |
-| **Monorepo** | `apps/web` (Vite `:1420`, `@` → `src`) + `packages/ui` (shadcn, `@workspace/ui/*`) + `src-tauri` (Rust, per-OS configs). |
-| **Docs** | `docs/en/` + `docs/es/` mirrored, parity enforced (§3). `docs/README.md` is the router; root has `README.md` (EN) + `README.es.md` (ES). |
-| **Quality** | Biome, Husky + lint-staged, `cargo fmt` + `clippy` (`await_holding_lock: deny`, `Cargo.toml:84`). Weekly scheduled CI (`.github/workflows/ci.yml`, Mon 18:00 UTC + dispatch) runs `make ci-frontend`/`ci-rust` (ubuntu; desktop only) — gates also run locally ([Testing](docs/en/testing.md)). |
-| **History** | `git log` from `455897d` is the design rationale. Skim it (`--oneline --reverse`) before touching native-feel, vibrancy, or mobile. Milestones below. |
+| Layer        | Detail                                                                                                                                                                                                                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Stack**    | Tauri v2 (runtime 2.13, CLI 2.13) + React 19.3 + Vite 8.4 + Tailwind v4.3 (`@tailwindcss/vite`) + TypeScript 7.0 strict + Turborepo 2.11 + Biome 2.6 + Vitest 5 + i18next (EN/ES). Rust stable 1.92+, `window-vibrancy 0.8`, `tauri-plugin-prevent-default`, `plugin-opener`.                   |
+| **Monorepo** | `apps/web` (Vite `:1420`, `@` → `src`) + `packages/ui` (shadcn, `@workspace/ui/*`) + `src-tauri` (Rust, per-OS configs).                                                                                                                                                                        |
+| **Docs**     | `docs/en/` + `docs/es/` mirrored, parity enforced (§3). `docs/README.md` is the router; root has `README.md` (EN) + `README.es.md` (ES).                                                                                                                                                        |
+| **Quality**  | Biome, Husky + lint-staged, `cargo fmt` + `clippy` (`await_holding_lock: deny`, `Cargo.toml:84`). Weekly scheduled CI (`.github/workflows/ci.yml`, Mon 18:00 UTC + dispatch) runs `make ci-frontend`/`ci-rust` (ubuntu; desktop only) — gates also run locally ([Testing](docs/en/testing.md)). |
+| **History**  | `git log` from `455897d` is the design rationale. Skim it (`--oneline --reverse`) before touching native-feel, vibrancy, or mobile. Milestones below.                                                                                                                                           |
 
 Key milestones (chronological — why non-obvious code exists):
 
-| Hash | Commit | Why it exists |
-|------|--------|---------------|
-| `e08ca4a` | `feat: modernize template` | Baseline: pnpm, Node 24, Biome, bilingual i18n, HTML5 semantics. |
-| `653bebc` | `feat: shadcn full + einui liquid glass` | 45 shadcn + glass-* in `packages/ui`. |
-| `10a74e4` | `feat: unified iOS+macOS Xcode template` | One target `tauri-react-template_Apple`, 3 configs, JSON-RPC probe, `DEVELOPMENT_TEAM` sentinel. |
-| `c9ae1a4` | `feat: native-app feel` | **Foundational:** `dragDropEnabled:false` + `zoomHotkeysEnabled:false` (all configs), viewport lock, `user-select:none` + `touch-action`, `prevent-default` with `Flags::debug()`. |
-| `f997723` | `feat: efecto cristal` | `window-vibrancy 0.8` + **sync** `window_effects_set`, `VibrancyProvider`. |
-| `5fb6077` | `feat: ventana nativa` | DWM `DWMWCP_ROUND`, `native-chrome.ts`, theme-following glass. |
-| `aa83704` | `fix: arrastre macOS fiable (banda 20px)` | Reliable drag: `useMacDragRegion`, 20px band, sticky header offset. |
-| `9177b88` | `fix: ventana arrastrable en las 3 plataformas` | `allow-start-dragging`, `app-shell` scroll container. |
-| `938f89a` | `fix: traffic lights live-resize sin flicker` | **HuLa 3-mechanism** fix (WindowEvent + NSNotificationCenter + 60fps NSTimer). |
-| `93657d3` | `fix: linux glass veto` | Glass OFF (DMABUF glitches + RAM), `WEBKIT_DISABLE_DMABUF_RENDERER`. |
-| `9da8602` | `fix: sombra nativa Linux` | GTK shadow work → superseded → **removed** (frameless Linux, 2026-09-27). Windows went frameless earlier (`tauri-plugin-decorum`). |
+| Hash      | Commit                                          | Why it exists                                                                                                                                                                      |
+| --------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e08ca4a` | `feat: modernize template`                      | Baseline: pnpm, Node 24, Biome, bilingual i18n, HTML5 semantics.                                                                                                                   |
+| `653bebc` | `feat: shadcn full + einui liquid glass`        | 45 shadcn + glass-* in `packages/ui`.                                                                                                                                              |
+| `10a74e4` | `feat: unified iOS+macOS Xcode template`        | One target `tauri-react-template_Apple`, 3 configs, JSON-RPC probe, `DEVELOPMENT_TEAM` sentinel.                                                                                   |
+| `c9ae1a4` | `feat: native-app feel`                         | **Foundational:** `dragDropEnabled:false` + `zoomHotkeysEnabled:false` (all configs), viewport lock, `user-select:none` + `touch-action`, `prevent-default` with `Flags::debug()`. |
+| `f997723` | `feat: efecto cristal`                          | `window-vibrancy 0.8` + **sync** `window_effects_set`, `VibrancyProvider`.                                                                                                         |
+| `5fb6077` | `feat: ventana nativa`                          | DWM `DWMWCP_ROUND`, `native-chrome.ts`, theme-following glass.                                                                                                                     |
+| `aa83704` | `fix: arrastre macOS fiable (banda 20px)`       | Reliable drag: `useMacDragRegion`, 20px band, sticky header offset.                                                                                                                |
+| `9177b88` | `fix: ventana arrastrable en las 3 plataformas` | `allow-start-dragging`, `app-shell` scroll container.                                                                                                                              |
+| `938f89a` | `fix: traffic lights live-resize sin flicker`   | **HuLa 3-mechanism** fix (WindowEvent + NSNotificationCenter + 60fps NSTimer).                                                                                                     |
+| `93657d3` | `fix: linux glass veto`                         | Glass OFF (DMABUF glitches + RAM), `WEBKIT_DISABLE_DMABUF_RENDERER`.                                                                                                               |
+| `9da8602` | `fix: sombra nativa Linux`                      | GTK shadow work → superseded → **removed** (frameless Linux, 2026-09-27). Windows went frameless earlier (`tauri-plugin-decorum`).                                                 |
 
 > **Rule of thumb:** `// HuLa fix` in a comment means load-bearing — re-read the adding commit before touching it. Full story: `docs/en/native-feel.md`, `docs/en/mobile.md`, `docs/en/changelog.md`.
 
@@ -70,15 +70,15 @@ AGENTS.md                       This file
 
 ### File ownership (edit left, never right)
 
-| Change… | Edit… | Never edit… |
-|---------|-------|-------------|
-| Xcode project | `src-tauri/vendor/tauri-cli-*/templates/mobile/ios/` + `apple.xcconfig` | `src-tauri/gen/` (regenerated) |
-| App icons | `branding/icon-1024.png` (**master**, icons.master in `branding.json`) + `src-tauri/icons/`; regen: `tauri icon` + `scripts/mobile/mobile-icons-regen.sh` (post-init in `apple-xcode.sh`/`android-autogen.sh`) | `src-tauri/gen/apple/Assets.*`, `src-tauri/gen/android/.../res/` |
-| iOS Info.plist | `src-tauri/Info.plist` (feeds macOS+iOS) | `src-tauri/gen/apple/**/Info.plist` |
-| macOS traffic lights | `lib.rs:383` (`traffic_lights_target_y`) / `lib.rs:403` (adjust/snap) — X `17.5/39.5/61.5` (`lib.rs:359`) | AppKit internals elsewhere |
-| Linux titlebar (app-drawn, frameless) | `header.tsx` + `window-controls.tsx`; `window.show()` after `center()` in `setup()` | `src-tauri/gen/` |
-| Windows overlay (decorum) | `tauri.windows.conf.json:12` + `lib.rs:682` (`DWMWCP_ROUND`) + `window-controls.tsx` | `src-tauri/gen/` |
-| CLI behavior | `src-tauri/vendor/tauri-cli-*/src/mobile/` (then rebuild) | crates.io copy (use the `tauri-cli-rebase` skill flow) |
+| Change…                               | Edit…                                                                                                                                                                                                          | Never edit…                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Xcode project                         | `src-tauri/vendor/tauri-cli-*/templates/mobile/ios/` + `apple.xcconfig`                                                                                                                                        | `src-tauri/gen/` (regenerated)                                   |
+| App icons                             | `branding/icon-1024.png` (**master**, icons.master in `branding.json`) + `src-tauri/icons/`; regen: `tauri icon` + `scripts/mobile/mobile-icons-regen.sh` (post-init in `apple-xcode.sh`/`android-autogen.sh`) | `src-tauri/gen/apple/Assets.*`, `src-tauri/gen/android/.../res/` |
+| iOS Info.plist                        | `src-tauri/Info.plist` (feeds macOS+iOS)                                                                                                                                                                       | `src-tauri/gen/apple/**/Info.plist`                              |
+| macOS traffic lights                  | `lib.rs:383` (`traffic_lights_target_y`) / `lib.rs:403` (adjust/snap) — X `17.5/39.5/61.5` (`lib.rs:359`)                                                                                                      | AppKit internals elsewhere                                       |
+| Linux titlebar (app-drawn, frameless) | `header.tsx` + `window-controls.tsx`; `window.show()` after `center()` in `setup()`                                                                                                                            | `src-tauri/gen/`                                                 |
+| Windows overlay (decorum)             | `tauri.windows.conf.json:12` + `lib.rs:682` (`DWMWCP_ROUND`) + `window-controls.tsx`                                                                                                                           | `src-tauri/gen/`                                                 |
+| CLI behavior                          | `src-tauri/vendor/tauri-cli-*/src/mobile/` (then rebuild)                                                                                                                                                      | crates.io copy (use the `tauri-cli-rebase` skill flow)           |
 
 ---
 
@@ -111,20 +111,20 @@ Why it matters: Spanish readers get the SAME information as English readers. Bre
 
 Earned through painful commits (§1). Removing any row reintroduces its platform bug:
 
-| Invariant | Where | From | Breaks if removed |
-|-----------|-------|------|-------------------|
-| `dragDropEnabled:false` + `zoomHotkeysEnabled:false` in **every** desktop `windows[]` | `tauri.conf.json:21`, `tauri.macos.conf.json:16`, `tauri.windows.conf.json:15`, `tauri.linux.conf.json:14` | `c9ae1a4` | File drag-drop / pinch-keyboard zoom back |
-| `viewport user-scalable=no, maximum-scale=1.0` + `touch-action: pan-x pan-y` + `user-select:none` | `index.html:5`, `globals.css:137`, `globals.css:148` | `c9ae1a4` | Double-tap zoom, select-everywhere, scroll jank (mobile first) |
-| `window_effects_set` stays **sync** (main thread) | `lib.rs:174` | `f997723` | `window-vibrancy` off-thread panic |
-| `WEBKIT_DISABLE_DMABUF_RENDERER=1` + `__NV_DISABLE_EXPLICIT_SYNC=1` before `Builder` | `lib.rs:607` | `93657d3` | Yellow blur glitches + RAM blow-up (NVIDIA/Wayland) |
-| `titleBarStyle: Overlay` + `hiddenTitle` + 3-mechanism live-resize fix | `tauri.macos.conf.json`, `lib.rs:403` (`adjust_macos_traffic_lights`) | `938f89a` | Traffic-light flicker/jump on resize |
-| Traffic-light `y` from button **superview** (`isFlipped()` + height), target `MACOS_HEADER_BAND / 2` = 26px | `lib.rs:383` (`traffic_lights_target_y`), `lib.rs:365` (`MACOS_HEADER_BAND`) | measured macOS 26 | Dots land ~9px off |
-| Traffic-light X `17.5/39.5/61.5` | `lib.rs:359` (`TRAFFIC_LIGHTS_X`) | measured macOS | Dots misaligned |
-| Linux = frameless (`decorations:false`) + opaque, square corners **by design**; app header IS the 44px titlebar; inner **8px** edge drives `begin_resize_drag` + dblclick maximizes; GTK prefer-dark follows the APP theme (`set_linux_theme`) so scrollbars/controls never mismatch | `tauri.linux.conf.json:11`, `native-chrome.ts` (`RESIZE_BAND`), `lib.rs` (`set_linux_theme`) | 2026-09-27 decision; 2026-09-29 refinements | No content-edge resize (WM gives none); `decorations:true` on GTK3 brings muffin's native titlebar (4 experiments — do not retry); scrollbars follow the system theme again |
-| Windows = frameless + decorum + caption buttons + `DWMWCP_ROUND`; `[data-tauri-decorum-tb]` hidden | `lib.rs:682` (`DWMWCP_ROUND`), `window-controls.tsx` | decorum overlay | Missing controls or a 32px overlay bar |
-| Scroll container = content only (`.app-shell` clips, `.app-scroll` scrolls `main` + `Footer`); overlay scrollbars from the OS, never CSS | `globals.css:234`/`globals.css:250`, `App.tsx:46` | scrollbar overlay work | Classic bar back, header width stolen, caption buttons covered |
-| `prevent-default` with `Flags::debug()` | `lib.rs:623` (`.with_flags(…Flags::debug())`) | `c9ae1a4` | Menus/devtools leak into release (or lost in debug) |
-| `host: true` in Vite config | `vite.config.ts:25` | `10a74e4` | `tauri ios dev` LAN health-check fails |
+| Invariant                                                                                                                                                                                                                                                                            | Where                                                                                                      | From                                        | Breaks if removed                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dragDropEnabled:false` + `zoomHotkeysEnabled:false` in **every** desktop `windows[]`                                                                                                                                                                                                | `tauri.conf.json:21`, `tauri.macos.conf.json:16`, `tauri.windows.conf.json:15`, `tauri.linux.conf.json:14` | `c9ae1a4`                                   | File drag-drop / pinch-keyboard zoom back                                                                                                                                   |
+| `viewport user-scalable=no, maximum-scale=1.0` + `touch-action: pan-x pan-y` + `user-select:none`                                                                                                                                                                                    | `index.html:5`, `globals.css:137`, `globals.css:148`                                                       | `c9ae1a4`                                   | Double-tap zoom, select-everywhere, scroll jank (mobile first)                                                                                                              |
+| `window_effects_set` stays **sync** (main thread)                                                                                                                                                                                                                                    | `lib.rs:174`                                                                                               | `f997723`                                   | `window-vibrancy` off-thread panic                                                                                                                                          |
+| `WEBKIT_DISABLE_DMABUF_RENDERER=1` + `__NV_DISABLE_EXPLICIT_SYNC=1` before `Builder`                                                                                                                                                                                                 | `lib.rs:607`                                                                                               | `93657d3`                                   | Yellow blur glitches + RAM blow-up (NVIDIA/Wayland)                                                                                                                         |
+| `titleBarStyle: Overlay` + `hiddenTitle` + 3-mechanism live-resize fix                                                                                                                                                                                                               | `tauri.macos.conf.json`, `lib.rs:403` (`adjust_macos_traffic_lights`)                                      | `938f89a`                                   | Traffic-light flicker/jump on resize                                                                                                                                        |
+| Traffic-light `y` from button **superview** (`isFlipped()` + height), target `MACOS_HEADER_BAND / 2` = 26px                                                                                                                                                                          | `lib.rs:383` (`traffic_lights_target_y`), `lib.rs:365` (`MACOS_HEADER_BAND`)                               | measured macOS 26                           | Dots land ~9px off                                                                                                                                                          |
+| Traffic-light X `17.5/39.5/61.5`                                                                                                                                                                                                                                                     | `lib.rs:359` (`TRAFFIC_LIGHTS_X`)                                                                          | measured macOS                              | Dots misaligned                                                                                                                                                             |
+| Linux = frameless (`decorations:false`) + opaque, square corners **by design**; app header IS the 44px titlebar; inner **8px** edge drives `begin_resize_drag` + dblclick maximizes; GTK prefer-dark follows the APP theme (`set_linux_theme`) so scrollbars/controls never mismatch | `tauri.linux.conf.json:11`, `native-chrome.ts` (`RESIZE_BAND`), `lib.rs` (`set_linux_theme`)               | 2026-09-27 decision; 2026-09-29 refinements | No content-edge resize (WM gives none); `decorations:true` on GTK3 brings muffin's native titlebar (4 experiments — do not retry); scrollbars follow the system theme again |
+| Windows = frameless + decorum + caption buttons + `DWMWCP_ROUND`; `[data-tauri-decorum-tb]` hidden                                                                                                                                                                                   | `lib.rs:682` (`DWMWCP_ROUND`), `window-controls.tsx`                                                       | decorum overlay                             | Missing controls or a 32px overlay bar                                                                                                                                      |
+| Scroll container = content only (`.app-shell` clips, `.app-scroll` scrolls `main` + `Footer`); overlay scrollbars from the OS, never CSS                                                                                                                                             | `globals.css:234`/`globals.css:250`, `App.tsx:46`                                                          | scrollbar overlay work                      | Classic bar back, header width stolen, caption buttons covered                                                                                                              |
+| `prevent-default` with `Flags::debug()`                                                                                                                                                                                                                                              | `lib.rs:623` (`.with_flags(…Flags::debug())`)                                                              | `c9ae1a4`                                   | Menus/devtools leak into release (or lost in debug)                                                                                                                         |
+| `host: true` in Vite config                                                                                                                                                                                                                                                          | `vite.config.ts:25`                                                                                        | `10a74e4`                                   | `tauri ios dev` LAN health-check fails                                                                                                                                      |
 
 **Pre-push checklist (UI/Rust):** all affected targets reasoned about · guards still `false` everywhere · viewport/touch/select intact · `window_effects_set` sync · Linux env vars set · Windows frameless+decorum intact · header outside scroller, no scrollbar CSS added.
 
@@ -137,6 +137,7 @@ Earned through painful commits (§1). Removing any row reintroduces its platform
 - **i18n:** user strings via `t()` only; keep `en.json`/`es.json` key-synced; `Header` toggle syncs `document.documentElement.lang` (`App.tsx:29`); new locale = copy `en.json`, register in `i18n/config.ts:20`.
 - **Never edit `src-tauri/gen/`** (autogen, gitignored). Xcode changes go in the **template**, then `scripts/Xcode/apple-xcode.sh`.
 - **Verify** (run what your change touches):
+
   ```bash
   pnpm typecheck && pnpm lint && pnpm test && pnpm build
   cargo check --manifest-path src-tauri/Cargo.toml
@@ -147,6 +148,7 @@ Earned through painful commits (§1). Removing any row reintroduces its platform
   # (`cfg(linux)` never compiles here), plus target-check ios + windows-msvc
   # (see docs/en/testing.md), then scroll/click/no-zoom in a REAL bundle per OS.
   ```
+
   Red gate = fix before done. No batching completions.
 
 ---
@@ -163,14 +165,25 @@ Good PR: clear title (`fix:`/`feat:`/`docs:`) + both language trees with identic
 
 ## 7. Quick links
 
-| Doc | EN | ES |
-|-----|----|----|
+| Doc                                               | EN                                                                          | ES                                                                          |
+| ------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | Index / Getting Started / Architecture / Frontend | `docs/en/README.md`, `getting-started.md`, `architecture.md`, `frontend.md` | `docs/es/README.md`, `getting-started.md`, `architecture.md`, `frontend.md` |
-| Tauri / Styling / i18n / Mobile | `docs/en/tauri.md`, `styling.md`, `i18n.md`, `mobile.md` | `docs/es/tauri.md`, `styling.md`, `i18n.md`, `mobile.md` |
-| Native Feel / Scripts / Testing | `docs/en/native-feel.md`, `scripts.md`, `testing.md` | `docs/es/native-feel.md`, `scripts.md`, `testing.md` |
-| Troubleshooting / Contributing / Changelog | `docs/en/troubleshooting.md`, `contributing.md`, `changelog.md` | `docs/es/troubleshooting.md`, `contributing.md`, `changelog.md` |
-| Router | `docs/README.md` (both) | — |
+| Tauri / Styling / i18n / Mobile                   | `docs/en/tauri.md`, `styling.md`, `i18n.md`, `mobile.md`                    | `docs/es/tauri.md`, `styling.md`, `i18n.md`, `mobile.md`                    |
+| Native Feel / Scripts / Testing                   | `docs/en/native-feel.md`, `scripts.md`, `testing.md`                        | `docs/es/native-feel.md`, `scripts.md`, `testing.md`                        |
+| Troubleshooting / Contributing / Changelog        | `docs/en/troubleshooting.md`, `contributing.md`, `changelog.md`             | `docs/es/troubleshooting.md`, `contributing.md`, `changelog.md`             |
+| Router                                            | `docs/README.md` (both)                                                     | —                                                                           |
 
 ---
 
-*English by design (agent lingua franca). If `docs/` structure changes, update this file — and mirror new sections into the relevant doc pages.*
+_English by design (agent lingua franca). If `docs/` structure changes, update this file — and mirror new sections into the relevant doc pages._
+
+<!-- BEGIN:turborepo-agent-rules -->
+
+# This is NOT the Turborepo you know
+
+Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve the `turbo` package from this file's directory or relevant workspace; in monorepos, it may not be visible from the repository root. For example, run `node -p "require.resolve('turbo/package.json')"` from a workspace that depends on `turbo`.
+
+Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
+
+This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
+<!-- END:turborepo-agent-rules -->

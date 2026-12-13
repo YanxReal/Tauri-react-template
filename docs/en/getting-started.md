@@ -4,17 +4,17 @@
 
 ## Requirements
 
-| Tool | Version | Install | Needed for |
-|---|---|---|---|
-| **Node.js** | ≥ 24 | `nvm use` | everything |
-| **pnpm** | ≥ 10 | `corepack enable && corepack prepare pnpm@latest --activate` | everything |
-| **Rust** | stable 1.85+ | `rustup` (or Homebrew `rust`) | desktop / mobile builds |
-| **rustup targets** | iOS + Android | `rustup show` (reads `rust-toolchain.toml`) | mobile only |
-| **Xcode** | 26+ | App Store | iOS / macOS |
-| **cargo-tauri (vendored CLI)** | 2.12.0 | `make install-tauri-cli` | ◻️ Xcode/Android gen |
-| **Android SDK** | cmdline-tools + emulator + arm64 image | Android Studio | Android only |
-| **Docker** | Desktop 4.x | — | Linux box only |
-| **cargo-tauri 2.12.0** | vendored + tweaks | `make install-tauri-cli` | iOS flows |
+| Tool                           | Version                                | Install                                                      | Needed for              |
+| ------------------------------ | -------------------------------------- | ------------------------------------------------------------ | ----------------------- |
+| **Node.js**                    | ≥ 24                                   | `nvm use`                                                    | everything              |
+| **pnpm**                       | ≥ 10                                   | `corepack enable && corepack prepare pnpm@latest --activate` | everything              |
+| **Rust**                       | stable 1.92+                           | `rustup` (or Homebrew `rust`)                                | desktop / mobile builds |
+| **rustup targets**             | iOS + Android                          | `rustup show` (reads `rust-toolchain.toml`)                  | mobile only             |
+| **Xcode**                      | 26+                                    | App Store                                                    | iOS / macOS             |
+| **cargo-tauri (vendored CLI)** | 2.13.0                                 | `make install-tauri-cli`                                     | ◻️ Xcode/Android gen    |
+| **Android SDK**                | cmdline-tools + emulator + arm64 image | Android Studio                                               | Android only            |
+| **Docker**                     | Desktop 4.x                            | —                                                            | Linux box only          |
+| **cargo-tauri 2.13.0**         | vendored + tweaks                      | `make install-tauri-cli`                                     | iOS flows               |
 
 `package.json:engines` enforces Node + pnpm.
 
@@ -24,11 +24,11 @@ Which desktop/mobile targets each **development OS** can produce. Tauri builds t
 backend against the host's native webview + bundlers, so the hard limits are set by
 the OS, not the template:
 
-| Build on → produces | macOS | Windows | Linux | **iOS** | **Android** |
-|---|---|---|---|---|---|
-| **macOS** (Apple Silicon) | ✅ native | ⚠️ cross (`cargo-xwin`) | ❌ needs a Linux box | ✅ **only place it's possible** (Xcode) | ✅ |
-| **Windows** | ❌ | ✅ native | ❌ | ❌ **not possible** (no Xcode) | ✅ |
-| **Linux** | ❌ | ⚠️ cross (`cargo-xwin`) | ✅ native | ❌ **not possible** (no Xcode) | ✅ |
+| Build on → produces       | macOS     | Windows                 | Linux                | **iOS**                                 | **Android** |
+| ------------------------- | --------- | ----------------------- | -------------------- | --------------------------------------- | ----------- |
+| **macOS** (Apple Silicon) | ✅ native | ⚠️ cross (`cargo-xwin`) | ❌ needs a Linux box | ✅ **only place it's possible** (Xcode) | ✅          |
+| **Windows**               | ❌        | ✅ native               | ❌                   | ❌ **not possible** (no Xcode)          | ✅          |
+| **Linux**                 | ❌        | ⚠️ cross (`cargo-xwin`) | ✅ native            | ❌ **not possible** (no Xcode)          | ✅          |
 
 Key rules (source: [`Tauri prerequisites`](https://v2.tauri.app/start/prerequisites)):
 

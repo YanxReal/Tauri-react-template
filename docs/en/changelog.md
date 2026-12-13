@@ -5,15 +5,19 @@
 ## 2026-08-30 — Foundation
 
 ### `455897d` `feat: initial commit`
+
 - Bare Tauri + Vite scaffold.
 
 ### `e08ca4a` `feat: modernize template — pnpm + node24, biome, i18n bilingüe, tailwind v4, tauri v2`
+
 - Migrates to **pnpm workspaces** (`pnpm-workspace.yaml:1`), Node `>=24`, Biome (`biome.json:1`), i18next EN/ES (`apps/web/src/i18n/config.ts:1`), Tailwind v4 via `@tailwindcss/vite` (`packages/ui/src/styles/globals.css:1`), Turborepo, Vitest + Testing Library, HTML5 semantics (`App.tsx:19`, `index.html:5`). Sets workspace `@` → `src` and `@workspace/ui`.
 
 ### `653bebc` `feat: shadcn full + einui liquid glass — dual registry`
+
 - Vendors **45 shadcn components** + **einui liquid glass** (`glass-button`, `glass-card`, etc.) into `packages/ui`. Dual registry `@einui` via `https://ui.eindev.ir/r/{name}.json`. Adds `framer-motion`, `radix-ui`, `recharts`, `@base-ui/react`. All glass widgets live in `packages/ui/src/components` — not `apps/web`.
 
 ### `10a74e4` `feat: unified iOS+macOS Xcode template — debug/hotreload/release pipelines`
+
 - **Single Xcode target** `tauri-react-template_Apple` (`SUPPORTED_PLATFORMS = macosx iphoneos iphonesimulator` via `apple.xcconfig`) with 3 build configs:
   - `debug` — standalone with embedded frontend (`custom-protocol`), fast incremental.
   - `hotreload` — probes parent `tauri ios dev --open` via **JSON-RPC handshake** (`$TMPDIR/com.tauri-react-template.app-server-addr`, timeout 1.5s), full IPC (`TAURI_DEV_HOST`, config merges, `xcode-script`); opens Terminal via `open -a Terminal <script>.command` if parent not alive.
@@ -24,9 +28,11 @@
 ## 2026-08-30 — Native-feel foundation
 
 ### `f23a894` `feat: disable native webview context menu (Reload/Back) in release — all OS`
+
 - Rust intercepts `contextmenu` to suppress `Reload`/`Back` on WKWebView/WebView2/WebKitGTK + long-press mobile menus. Debug keeps it.
 
 ### `c9ae1a4` `feat: native-app feel — prevent-default plugin, dragDrop/zoomHotkeys off, CSS+JS multi-OS`
+
 - **The big native-feel commit:**
   - `dragDropEnabled:false` + `zoomHotkeysEnabled:false` in **all 4** `tauri.*.conf.json` windows.
   - Viewport `user-scalable=no, maximum-scale=1.0` (`index.html:5`), CSS `user-select:none` + `-webkit-user-drag:none` + `touch-action: pan-x pan-y` (`globals.css:137`), JS `dragstart` + `wheel` guards (`main.tsx:21`).
@@ -34,34 +40,43 @@
 - Why `touch-action: pan-x pan-y` not `manipulation`/`none`: keeps native scroll alive; `pan-x pan-y` disables pinch-zoom without killing gesture. See `ae5be97`.
 
 ### `ae5be97` `fix: restore normal scrolling in WebKit — touch-action manipulation instead of pan-x pan-y` (superseded)
+
 - Experimentally tried `touch-action: manipulation` — later settled on `pan-x pan-y` (see above) as the WebKit-healthy value.
 
 ### `45d5f34` `docs: multiplataforma — native-feel notes`
+
 - Documents that `dragDropEnabled`/`zoomHotkeysEnabled` must be in **all 4 configs**, not just macOS.
 
 ## 2026-08-30 — Crystal / glass
 
 ### `f997723` `feat: efecto cristal — toggle de translucidez nativa (window-vibrancy)`
+
 - `window-vibrancy 0.8` crate, **sync** command `window_effects_set {enabled, dark?}` (`lib.rs:31`, `lib.rs:125`) — `NSVisualEffectView` on macOS (`HudWindow`/`UnderWindowBackground`), Mica on Windows 11; `unsupported` elsewhere. `VibrancyProvider` (`vibrancy-provider.tsx`) + `localStorage: vibrancy` + `html.vibrancy` → `globals.css:177` transparent body.
 
 ### `efc552c` `feat: el efecto cristal sigue el tema de la app`
+
 - `VibrancyProvider` watches `html.dark` via `MutationObserver` and re-applies material on theme change. macOS picks material per `dark` (so crystal follows app theme, not system).
 
 ### `5fb6077` `feat: ventana nativa - esquinas redondeadas, arrastre y cristal por tema`
+
 - Fixes `window-vibrancy` being under `[target.'cfg(windows)']` — moves to main `[dependencies]` so macOS links it. Adds `windows = "0.61"` DWM crate (`Cargo.toml:57`). `DwmSetWindowAttribute(DWMWCP_ROUND)` for Windows 11 frameless (`lib.rs:810`). New `native-chrome.ts` (`usePlatform`, `useMacDragRegion`), header with native caption buttons (`header.tsx`).
 
 ### `73d445a` `fix: ventana nativa — arrastre con banda reservada y cristal de fondo`
+
 - Reserves a **36px band** (`--native-titlebar-height`) for drag, `app-shell` padding, sticky header at `top:36px`. Full-window crystal: `color-mix(var(--background) 62%, transparent)` so background translucency follows theme.
 
 ### `aa83704` `fix: arrastre macOS fiable (patrón de arrastre propio, banda 20px)`
+
 - Drag was intermittent: webview selection + sticky header covering the band. Fix: `useMacDragRegion` uses a document-level `mousedown`, `preventDefault` + `startDragging` in band, double-click → maximize, excludes interactive targets. Shrinks band to **20px** (`1.25rem`), header sticky at `top: var(--native-titlebar-height)`.
 
 ## 2026-08-31 — Cross-platform window
 
 ### `9177b88` `fix: ventana arrastrable y esquinas redondeadas en las 3 plataformas`
+
 - Adds `core:window:allow-start-dragging` to `capabilities/default.json` (without it `startDragging` silently fails). `app-shell` becomes the **scroll container** (`overflow-y: auto`) with `border-radius:10px` on macOS; header gets `data-tauri-drag-region` on Windows/Linux. `html/body` transparent in desktop — `app-shell` owns the background.
 
 ### `938f89a` `fix: traffic lights live-resize sin flicker + header alineado + windows NSIS/Wix`
+
 - **HuLa 3-mechanism fix for macOS traffic lights** (`lib.rs:160`):
   1. `WindowEvent::Focused/Resized/ScaleFactorChanged` (`lib.rs:838`)
   2. `NSNotificationCenter` `NSWindowDidResizeNotification` + `DidMove` (`lib.rs:331`)
@@ -73,11 +88,13 @@
 ## 2026-09-02 — Linux glass & curves
 
 ### `93657d3` `fix: linux glass veto + curvas ventana + toggle combinado`
+
 - **Linux yellow glitches** (`a2.png`) — WebKitGTK 4.1 + DMABUF + NVIDIA/Wayland + `backdrop-blur` → `AcceleratedSurfaceDMABuf was unable to…` + `Error 71` + RAM spike. Fix: `GlassCardsProvider` returns `false` if `platform==='linux'`, `GlassEffectToggle` disabled, `globals.css:237` strips `backdrop-filter` → `var(--card)`, `WEBKIT_DISABLE_DMABUF_RENDERER=1` + `__NV_DISABLE_EXPLICIT_SYNC=1` before `Builder` (`lib.rs:749`). `html.linux .app-shell {border-radius:10px}` fixes flat window (`a1.png`). New `scripts/build-linux.sh`.
 
 ## 2026-09-05 — Linux shadow
 
 ### `9da8602` `fix: sombra de ventana nativa en Linux via GTK CssProvider + fallback webview`
+
 > **Historical — replaced.** Everything below was deleted; see the 2026-09-07 → 2026-09-18 section.
 
 - `tauri`/`tao` do NOT support `WindowConfig.shadow` on Linux (`"Linux: Unsupported"`). With `decorations:false transparent:true` the `window.background.csd decoration { box-shadow }` node never generates → flat window.
@@ -97,11 +114,11 @@ Least privilege: `core:window:allow-minimize` / `allow-close` / `allow-is-maximi
 
 ## 2026-09-19 — Scroll: header out of the scroller + native overlay scrollbars
 
-The window used the OS default scrollbar on all three platforms — on Windows that is the classic bar: grey gutter, up/down arrow buttons, its own column at the window edge. Worse, it belonged to the *shell* (header + content), so it also stole ~12px from the header and pushed the caption buttons inwards.
+The window used the OS default scrollbar on all three platforms — on Windows that is the classic bar: grey gutter, up/down arrow buttons, its own column at the window edge. Worse, it belonged to the _shell_ (header + content), so it also stole ~12px from the header and pushed the caption buttons inwards.
 
-- **The scroller moved to the content.** `.app-shell` is now `height:100dvh; overflow:hidden` (clips only) and a new `.app-scroll` (`globals.css:231`) owns `overflow-y:auto` wrapping just `main` + `Footer` (`apps/web/src/App.tsx:52`). The header — which *is* the titlebar — lives outside it, so a scrollbar can neither narrow it nor paint over the close button. The browser build is unchanged (the div is inert, the document scrolls) and keeps `md:sticky`.
+- **The scroller moved to the content.** `.app-shell` is now `height:100dvh; overflow:hidden` (clips only) and a new `.app-scroll` (`globals.css:231`) owns `overflow-y:auto` wrapping just `main` + `Footer` (`apps/web/src/App.tsx:52`). The header — which _is_ the titlebar — lives outside it, so a scrollbar can neither narrow it nor paint over the close button. The browser build is unchanged (the div is inert, the document scrolls) and keeps `md:sticky`.
 - **Overlay scrollbars come from the platform, not from CSS.** Windows: `"scrollBarStyle": "fluentOverlay"` (`tauri.windows.conf.json:13`, WebView2 >= 125.0.2535.41) → Fluent overlay bar (thin pill, auto-hides, floats over the content). macOS keeps its native auto-hiding overlay; Linux follows `gtk-overlay-scrolling` in WebKitGTK.
-- **Discarded first attempt (do not repeat):** a custom `::-webkit-scrollbar` pill (12px gutter, 6px thumb, transparent track, no buttons) looked right but forces the *classic* non-overlay scrollbar in both WebKit and Chromium — on macOS it kills the native auto-hide, and it fights `scrollBarStyle`. Adding `scrollbar-width`/`scrollbar-color` made it worse: in Chromium those standard properties take precedence and **ignore** the webkit pseudo-elements, which is how the arrow buttons came back. No scrollbar CSS remains.
+- **Discarded first attempt (do not repeat):** a custom `::-webkit-scrollbar` pill (12px gutter, 6px thumb, transparent track, no buttons) looked right but forces the _classic_ non-overlay scrollbar in both WebKit and Chromium — on macOS it kills the native auto-hide, and it fights `scrollBarStyle`. Adding `scrollbar-width`/`scrollbar-color` made it worse: in Chromium those standard properties take precedence and **ignore** the webkit pseudo-elements, which is how the arrow buttons came back. No scrollbar CSS remains.
 - Verified on Windows 11 build 26200: header reaches the rounded corner with no gutter, no scrollbar when idle, a thin overlay pill while scrolling, wheel and PageDown scroll the new container.
 
 ## 2026-09-19 — Windows: overlay titlebar with decorum (Edge style)
@@ -136,7 +153,7 @@ Windows is frameless again (`tauri.windows.conf.json:12` → `decorations: false
 
 ## 2026-09-19 — macOS traffic lights centred in the 52px header band
 
-- `traffic_lights_target_y` (`lib.rs:185`) now derives `y` from the button **superview** (`isFlipped()` + container height) instead of assuming the frame `y` is the distance from the window top. On macOS 26 that titlebar container is **not flipped**, so the old absolute write of `26 - size/2` pushed the dots ~9px *up*: measured from the window top they went from `9–23px` (native) to `0–13px`.
+- `traffic_lights_target_y` (`lib.rs:185`) now derives `y` from the button **superview** (`isFlipped()` + container height) instead of assuming the frame `y` is the distance from the window top. On macOS 26 that titlebar container is **not flipped**, so the old absolute write of `26 - size/2` pushed the dots ~9px _up_: measured from the window top they went from `9–23px` (native) to `0–13px`.
 - Result: dot centres sit at `MACOS_HEADER_BAND / 2` (`lib.rs:166` = 26px) — the middle of the macOS header (`header.tsx:29`, `h-[52px]`). Verified with a plain screen capture: native centre `15.8px` → `25.8px`.
 - `adjust_macos_traffic_lights` (`lib.rs:205`) drops the blind `lower 8` / `−3px` nudges: the absolute target makes the write idempotent, so the 60 fps drift detector (`needs_traffic_lights_update`, `lib.rs:300`) stops re-applying a frame on every tick.
 
@@ -161,16 +178,16 @@ Windows is frameless again (`tauri.windows.conf.json:12` → `decorations: false
 
 ## 2026-09-23 — Linux: app-drawn titlebar over a latched CSD frame (superseded by the GTK frame-class/resize work below)
 
-- Two bugs in the 2026-09-22 design, both verified on GNOME 46: (1) the **bottom** corners were square — GTK's CSD rounds the window background, but the webview paints over it (the top ones only looked right because the GTK headerbar covered them); (2) the `GtkHeaderBar` was **not draggable** — tao creates the window in SSD mode, so GTK never wires the CSD drag (the app header's own drag *did* work).
+- Two bugs in the 2026-09-22 design, both verified on GNOME 46: (1) the **bottom** corners were square — GTK's CSD rounds the window background, but the webview paints over it (the top ones only looked right because the GTK headerbar covered them); (2) the `GtkHeaderBar` was **not draggable** — tao creates the window in SSD mode, so GTK never wires the CSD drag (the app header's own drag _did_ work).
 - The fix follows the Edge / VS Code / Chromium "custom frame" pattern, i.e. the same model as Windows: the **app draws the titlebar** (`header.tsx` 44px band + `WindowControls` for Win/Linux, `header.tsx:222`) and `install_linux_frame` (`lib.rs:672`) latches CSD with an empty, hidden `GtkHeaderBar` plus a transparent GTK window background, so GTK contributes only its **native shadow**.
 - `set_no_show_all(true)` is load-bearing: tao shows the window with `window.show_all()` (`vendor/tao-0.35.3/src/platform_impl/linux/event_loop.rs:308`), which re-showed the hidden bar and ate 43px at the top.
 - `globals.css:245` → `html.linux .app-shell { border-radius: 10px }`: with a transparent frame the shell defines the shape.
-- **`transparent: true`** (`tauri.linux.conf.json:13`) is what makes the corners *look* round. With `transparent: false` the radius was applied and the corners were transparent in the DOM, but the **webview's own background** stayed opaque (Adwaita's base `#1e1e1e`) and filled the area outside the radius, so they read as square. tao installs the RGBA visual **before realize** and only for transparent windows, and wry only clears the webview background for transparent windows — the missing piece the old `apply_linux_window_shadow` never had. Verified with a per-row pixel scan of the corner: with `transparent: false` the content edge is a straight line (`inset=0` on every row); with `transparent: true` it follows the arc (`inset 8 → 4 → 2 → 1 → 0`) and the corner pixels are the desktop.
+- **`transparent: true`** (`tauri.linux.conf.json:13`) is what makes the corners _look_ round. With `transparent: false` the radius was applied and the corners were transparent in the DOM, but the **webview's own background** stayed opaque (Adwaita's base `#1e1e1e`) and filled the area outside the radius, so they read as square. tao installs the RGBA visual **before realize** and only for transparent windows, and wry only clears the webview background for transparent windows — the missing piece the old `apply_linux_window_shadow` never had. Verified with a per-row pixel scan of the corner: with `transparent: false` the content edge is a straight line (`inset=0` on every row); with `transparent: true` it follows the arc (`inset 8 → 4 → 2 → 1 → 0`) and the corner pixels are the desktop.
 - Verified on the Ubuntu ARM box: drag (`80,80 → 179,180`), minimize (`_NET_WM_STATE_HIDDEN`), maximize (`MAXIMIZED_HORZ/VERT` + restore icon), double-click to restore, four rounded corners with shadow, in light and dark.
 
 ## 2026-09-24 — Linux corners: rounded shadow + webview clip → superseded
 
-- The corners *were* rounded (the CSS radius applied and the pixels were transparent) but they still read as square, because GTK3's Adwaita only rounds the **top** corners: `decoration { border-radius: $window_radius $window_radius 0 0 }` (`$window_radius = 8px`), so its shadow is square at the bottom. Same bug Firefox fixed behind `gtk.rounded-bottom-corners` (bugzilla 1964149). Fix: rewrite the frame radius from a `GtkCssProvider` (`window.background` + `decoration { border-radius: 10px }`), the approach the GTK community recommends.
+- The corners _were_ rounded (the CSS radius applied and the pixels were transparent) but they still read as square, because GTK3's Adwaita only rounds the **top** corners: `decoration { border-radius: $window_radius $window_radius 0 0 }` (`$window_radius = 8px`), so its shadow is square at the bottom. Same bug Firefox fixed behind `gtk.rounded-bottom-corners` (bugzilla 1964149). Fix: rewrite the frame radius from a `GtkCssProvider` (`window.background` + `decoration { border-radius: 10px }`), the approach the GTK community recommends.
 - Second artifact: with the software renderer Linux requires (`WEBKIT_DISABLE_DMABUF_RENDERER=1`) the **webview surface is opaque** — wry's `set_background_color(transparent)` is not enough — and a square "shoulder" showed just outside the rounded corners (Firefox bug 1509931). Fix: the experimental X11 webview shape clip shapes the webview's `GdkWindow` to the same rounded rect via `gdk_window_shape_combine_region` (X11; a no-op on Wayland, where the surface is already transparent). Re-applied on `size-allocate` and `realize`.
 - `transparent: false` cannot work: without alpha nothing can blend at the corners, so the webview's own background (Adwaita base `#1e1e1e`) fills them. Verified by pixel scan: with `false` the content edge is a straight line, with `true` it follows the arc (inset 8 → 4 → 2 → 1 → 0).
 - Known residual: a ~1px brighter arc on the corner (GTK draws the shadow around the decoration's box, leaving a thin dead band inside it). Dropping `.app-shell`'s radius and letting the clip alone define the shape removes it at the cost of an aliased corner.
@@ -243,12 +260,13 @@ Windows is frameless again (`tauri.windows.conf.json:12` → `decorations: false
 - Nits: `biome.json` schema 2.5.14, `turbo.json` test `outputs: []`, template `authors`, `IOS_DEVICE` → `iPhone 18 Pro` everywhere, `AGENTS.md` §4 invariant `file:line` refs re-pinned to current code.
 
 ### Audit sweep 2 — backend/configs/tooling truth pass
+
 - **Real bugs fixed**: `scripts/build-windows.sh` Linux LLVM PATH (`/usr/lib/llvm-*/bin` was quoted → a literal `*` that never expands, so cargo-xwin could not find `llvm-rc`/`lld-link`; now a glob loop); `scripts/branding-update.sh` used BSD-only `sed -i ''` (aborts GNU sed under `set -e` → rebrand broken on Linux/Git Bash; now portable python3); `env_logger` was declared but never initialized (every `log::*` call in the crate was a silent no-op — now `Builder::from_env` at the top of `run()`); the vendored CLI test contradicted MOD-1 (`fetch_options` falls back instead of erroring — assertion fixed; `cargo test --lib mobile::` green); `detect-project.sh` identity grep missed the capital-T crate name (case-insensitive now).
 - **CSP unified**: `https://*.supabase.co` removed from `tauri.windows.conf.json` + `tauri.android.conf.json` — the four targets now ship the identical CSP (base + macOS were already clean), so the `tauri.md` "one strict policy on all targets" claim is true. The `SUPABASE_*` validation claims in `tauri.md`/`getting-started.md`/`.env.example` are gone (the code never had them).
 - **Dead weight removed**: `build.rs` actool → `TAURI_ASSETS_CAR` path (nothing consumed the env var; tauri-bundler only reads `.car`/`.icon` entries from `bundle.icon`, so the "themed AppIcon" never shipped — `icon.icns` was always the real icon) + `CFBundleIconName` from `Info.plist`; `src-tauri/vendor/tao-0.35.3` + `swift-rs` (unreferenced, 1.6 MB); the Prettier VS Code recommendation (repo is Biome-only); unused `tokio` deps (macOS target dep + dev-dep, zero uses); the phantom `TAURI_CLI` env row (nothing reads it).
 - **Rebrand robustness**: the Xcode phase hardcoded the source lib name (`libtauri_react_template_lib.a`, lowercase — worked on case-insensitive APFS only and would break for every rebranded adopter) → now a `lib*.a` glob (the crate name changes with branding; the linked name `libapp.a` does not). Validated with a full `apple-xcode.sh --build` on macOS.
 - **Info.plist**: dropped `NSAllowsArbitraryLoads` (kept `NSAllowsLocalNetworking` — devUrl is local), bilingual `NSLocalNetworkUsageDescription`.
-- **Docs truth pass**: `hotreload` retired everywhere it was still documented as a live config (scripts/README, mobile, troubleshooting, mods.md, xcode-dev.command, README — EN+ES): the 2.12 rebase made `debug` the dev/HMR flow, and the 2.11-era JSON-RPC probe prose is gone. The `__TAURI_DEVELOPMENT_TEAM__` sentinel claim replaced with reality (`APPLE_DEVELOPMENT_TEAM` exported by `apple-xcode.sh`, consumed at `ios init`). `pnpm dev:web` → the real `make dev:web`. Resize band 6px → 8px everywhere current (README, testing, tauri, native-feel, troubleshooting). `TPL`/`TAURI_CLI` → `TMPL_DIR`/`CARGO_TAURI` in the rebase skill. Windows binary naming (`Tauri-react-template.exe`). scripts/README inventory completed (branding-update, check-*, mobile/*.swift). `Cargo.toml` metadata gained `license` + `repository`.
+- **Docs truth pass**: `hotreload` retired everywhere it was still documented as a live config (scripts/README, mobile, troubleshooting, mods.md, xcode-dev.command, README — EN+ES): the 2.12 rebase made `debug` the dev/HMR flow, and the 2.11-era JSON-RPC probe prose is gone. The `__TAURI_DEVELOPMENT_TEAM__` sentinel claim replaced with reality (`APPLE_DEVELOPMENT_TEAM` exported by `apple-xcode.sh`, consumed at `ios init`). `pnpm dev:web` → the real `make dev:web`. Resize band 6px → 8px everywhere current (README, testing, tauri, native-feel, troubleshooting). `TPL`/`TAURI_CLI` → `TMPL_DIR`/`CARGO_TAURI` in the rebase skill. Windows binary naming (`Tauri-react-template.exe`). scripts/README inventory completed (branding-update, check-_, mobile/_.swift). `Cargo.toml` metadata gained `license` + `repository`.
 - **Dead code sweep (lows)**: `apps/web/src/hooks/use-mobile.ts` (duplicate; only the `@workspace/ui` copy is used by `sidebar.tsx`) and `packages/ui/tsconfig.lint.json` (unreferenced) removed; the Tailwind `@source` paths in `globals.css` were one level short (`../../../apps/**` → `../../../../apps/**`, `../../../components/**` → `../../components/**`). Dependabot's `glib < 0.20` advisory documented as upstream-bound in contributing.md (EN+ES) — it arrives via the GTK 0.18 stack of tauri/tao/wry; forcing `--precise 0.20` breaks the Linux build.
 - **`make dev-android-emulator` was broken**: it passed `--target` to `tauri android dev`, which does not accept it (that flag exists only on `tauri android build`) — the CLI died with `unexpected argument`. Now `android dev` runs without it (it picks the ABI from the device) and takes `ANDROID_DEVICE` (default `Resizable_Experimental`) — the CLI matches it against the adb model/AVD name, never the serial — so it works when a physical phone is also plugged in.
 - **Frontend robustness + guard hardening**: pre-hydration theme script in `index.html` (sets the stored/system `light`/`dark` class before the bundle paints — no wrong-theme flash; same logic as `ThemeProvider`), a keyed `ErrorBoundary` (class component, shared i18n instance, reload fallback; +2 tests) wired in `main.tsx`, unused `date-fns`/`zod` deps dropped from `packages/ui`, and `scripts/check-agents-anchors.sh` now also verifies that the symbol cited next to a `file:line` anchor is defined within ±10 lines (it caught the stale `build.rs:135` claims in getting-started.md + `.env.example`, now fixed).
@@ -256,12 +274,19 @@ Windows is frameless again (`tauri.windows.conf.json:12` → `decorations: false
 
 - **Roadmap rewritten (final)** (README EN+ES): only future value, **no operational backlog** — Phase A "Ready for v3" (v2 stable + `v3-preview` branch tracking the alphas, Linux GTK4 plan documented in advance, auto-update on v2), Phase B "Tauri v3 adoption" (one-commit migration: runtime crates, MSRV 1.95/edition 2024, new ACL, updater; Linux GTK4 rework; optional CEF profile `make init --runtime cef`; vendored CLI v3 + rebase skill), Phase C "Beyond v3" (bilingual docs site + scaffold installer, store runbooks, AI-ready skills/MCP). Tauri v3 status researched on the web: `3.0.0-alpha.3` (2026-09-26), GTK4/WebKitGTK 6.0 + swappable webview runtimes (wry/CEF), MSRV 1.95.
 
+## 2026-12-12 — Tauri 2.13 + full dependency refresh
+
+### Template v0.2.0
+
+- **Tauri 2.12 → 2.13** (runtime, npm CLI/API and a full vendored-CLI rebase with MOD-1..5 re-applied; the vendor lockfile stays stock — a full `cargo update` there breaks the build via a `minisign` API change): floors `tauri = "2.13"` / `tauri-build = "2.8"` in `Cargo.toml`, `gtk 0.18 → 0.19` on Linux (the `links` clash with tauri 2.13; the `cfg(linux)` APIs are unchanged), `rust-version 1.85 → 1.92` (new MSRV), `plugin-opener` 2.7.3, `cargo-mobile2` 0.23.0. The new GTK 0.19 stack also resolves the Dependabot `glib < 0.20` advisory (glib 0.22.x).
+- **Full dependency sweep**: JS to latest across the workspace (`i18next` 27 + `react-i18next` 18, `framer-motion` 15, `@testing-library/jest-dom` 8, `jsdom` 31, Radix minors, Biome 2.6 — its formatter now aligns Markdown tables, applied repo-wide — Vite 8.4, Vitest 5.1 and the rest), Rust lock fully updated (`cargo update`, 121 crates), Node pin 24 → 26 (`.nvmrc`/`.node-version`; `engines >=24` unchanged), CI actions bumped to latest majors (`checkout` v7, `setup-node` v7, `pnpm/action-setup` v6). `TEMPLATE_VERSION` → `v0.2.0` per the versioning policy (`docs/en/contributing.md:39`): behavior-altering pins a downstream must know about.
+
 ## Lessons for future changes
 
 - If you see `// HuLa fix`, that line survived multiple platform bugs. Read the commit before touching it.
 - Linux `backdrop-blur` is vetoed for a reason — any re-enable must handle DMABUF + NVIDIA + Wayland and keep RAM flat on resize.
 - Traffic lights: never remove one of the three mechanisms — each covers a different timing (general, macOS 26, live-drag).
 - Linux titlebar: the window is frameless + opaque (`decorations: false`, `transparent: false`), square system corners by design — the CSD arc (latched `GtkHeaderBar`, `tauri-app` class, input shape) was removed deliberately on 2026-09-27. The app still draws its own titlebar (`header.tsx` + `WindowControls`) and the inner 8px edge still drives `begin_resize_drag` (`start_window_resize`). Never re-add radius CSS or a GTK provider to round the corners.
-- `src-tauri/gen/` is always disposable — the real Xcode source is `vendor/tauri-cli-*/templates/mobile/ios/` (now rebased on stock 2.12.0 + local tweaks; the mobile2 `[patch]` is gone since 0.22.5 shipped the Xcode 27 fix).
+- `src-tauri/gen/` is always disposable — the real Xcode source is `vendor/tauri-cli-*/templates/mobile/ios/` (now rebased on stock 2.13.0 + local tweaks; the mobile2 `[patch]` is gone since 0.22.5 shipped the Xcode 27 fix).
 
 Next: [Contributing →](./contributing.md) · [Native Feel →](./native-feel.md)

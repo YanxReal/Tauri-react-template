@@ -57,14 +57,13 @@ stay in sync). The changelog (EN+ES) records every change.
 
 ### Upstream advisories (Dependabot)
 
-Dependabot flags `glib < 0.20` (medium, `glib::VariantStrIter` unsoundness) on
-the default branch. It is **upstream-bound**: glib arrives through the whole
-GTK 0.18 stack that `tauri 2.12` pulls on Linux (`gtk 0.18.2` ←
-`tao`/`wry`/`muda`/`webkit2gtk`). Bumping glib alone breaks the gtk-rs minor
-alignment and the Linux build — do NOT run
-`cargo update -p glib --precise 0.20`. It resolves when tauri/tao bump their
-GTK stack; re-check after each tauri upgrade
-(`cargo tree -i glib --target x86_64-unknown-linux-gnu`).
+Dependabot flagged `glib < 0.20` (medium, `glib::VariantStrIter` unsoundness) on
+the default branch. **Resolved by the Tauri 2.13 bump**: its Linux GTK 0.19
+stack (`gtk 0.19.0` ← `tao`/`wry`/`muda`/`webkit2gtk`) pulls `glib 0.22.x`,
+above the advisory threshold. Re-check after each tauri upgrade
+(`cargo tree -i glib --target x86_64-unknown-linux-gnu`); if a future stack
+drops below 0.20 again, do NOT bump glib alone — it breaks the gtk-rs minor
+alignment and the Linux build.
 
 ## Adding a page to docs
 

@@ -7,15 +7,15 @@
 
 ## Access
 
-| Path | Value |
-|---|---|
-| SSH | `ssh ubuntu-arm` (`~/.ssh/config` alias: HostName `127.0.0.1`, Port `2222`, User `admin`) or `ssh -p 2222 admin@localhost` |
-| Password | `admin` (VNC and noVNC share it) |
-| Key auth | `sshpass -p admin ssh-copy-id ubuntu-arm` (or `ssh-copy-id -p 2222 admin@localhost`) |
-| noVNC | http://localhost:6080/vnc.html |
+| Path       | Value                                                                                                                             |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| SSH        | `ssh ubuntu-arm` (`~/.ssh/config` alias: HostName `127.0.0.1`, Port `2222`, User `admin`) or `ssh -p 2222 admin@localhost`        |
+| Password   | `admin` (VNC and noVNC share it)                                                                                                  |
+| Key auth   | `sshpass -p admin ssh-copy-id ubuntu-arm` (or `ssh-copy-id -p 2222 admin@localhost`)                                              |
+| noVNC      | http://localhost:6080/vnc.html                                                                                                    |
 | Native VNC | `localhost:5902` (host port → container 5900), x11vnc `-forever -shared` (multi-client: the agent captures while a human watches) |
-| Desktop | **Cinnamon 6.4 on X11**: Xvfb `:1` (1920×1080×24), session bus at `/run/user/1000/bus` |
-| Container | `ubuntu-desktop-cinnamon:26.04`, service `ubuntu-desktop`, arm64 native on Apple Silicon (QEMU-emulated elsewhere) |
+| Desktop    | **Cinnamon 6.4 on X11**: Xvfb `:1` (1920×1080×24), session bus at `/run/user/1000/bus`                                            |
+| Container  | `ubuntu-desktop-cinnamon:26.04`, service `ubuntu-desktop`, arm64 native on Apple Silicon (QEMU-emulated elsewhere)                |
 
 ## Toolchain (where things live in the box)
 
@@ -44,22 +44,22 @@ ssh ubuntu-arm 'cd /workspace/<app> && dev pnpm tauri dev'              # hot re
 
 ## `assistant` CLI (AI control — real X11 capture + real input)
 
-| Subcommand | What it does |
-|---|---|
-| `assistant status` | X session + tools status, DISPLAY, captura/ocr/input availability |
-| `assistant shot [out.png]` | Real screenshot (ImageMagick `import` on X11) — default `/workspace/ai/screen.png` |
-| `assistant region X Y W H [out]` | Region capture |
-| `assistant ocr [png]` | tesseract OCR (spa+eng) of a capture |
-| `assistant open <app>` / `run <cmd...>` | Launch an app / run a command inside the GUI session (`dev`) |
-| `assistant type "text"` | Type text (xdotool) |
-| `assistant key ctrl+c\|super\|...` | Key combo: `ctrl+c/v/a/s/w`, `alt+tab`, `super`, `enter|return`, `tab`, `space`, `esc|escape` |
-| `assistant click X Y` / `rclick X Y` | Left/right click at pixel (X,Y) of the 1920×1080 capture |
-| `assistant move X Y` / `drag DX DY` | Move pointer / drag (selection, not window-moving) |
-| `assistant windows` | List windows (active marked `*`) — id, name, position, size |
-| `assistant winmove X Y [wid]` | Move a window reliably via the WM |
-| `assistant record [secs] [out.webm]` | Record desktop video (ffmpeg x11grab) |
-| `assistant files [subdir]` | List `/workspace` (shared host↔box bind mount) |
-| `assistant here <path> [name]` | Copy a box file to `/workspace/ai/` for the host |
+| Subcommand                                        | What it does                                                                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assistant status`                                | X session + tools status, DISPLAY, captura/ocr/input availability                                                                                 |
+| `assistant shot [out.png]`                        | Real screenshot (ImageMagick `import` on X11) — default `/workspace/ai/screen.png`                                                                |
+| `assistant region X Y W H [out]`                  | Region capture                                                                                                                                    |
+| `assistant ocr [png]`                             | tesseract OCR (spa+eng) of a capture                                                                                                              |
+| `assistant open <app>` / `run <cmd...>`           | Launch an app / run a command inside the GUI session (`dev`)                                                                                      |
+| `assistant type "text"`                           | Type text (xdotool)                                                                                                                               |
+| `assistant key ctrl+c\|super\|...`                | Key combo: `ctrl+c/v/a/s/w`, `alt+tab`, `super`, `enter                                                                                           | return`, `tab`, `space`, `esc | escape` |
+| `assistant click X Y` / `rclick X Y`              | Left/right click at pixel (X,Y) of the 1920×1080 capture                                                                                          |
+| `assistant move X Y` / `drag DX DY`               | Move pointer / drag (selection, not window-moving)                                                                                                |
+| `assistant windows`                               | List windows (active marked `*`) — id, name, position, size                                                                                       |
+| `assistant winmove X Y [wid]`                     | Move a window reliably via the WM                                                                                                                 |
+| `assistant record [secs] [out.webm]`              | Record desktop video (ffmpeg x11grab)                                                                                                             |
+| `assistant files [subdir]`                        | List `/workspace` (shared host↔box bind mount)                                                                                                    |
+| `assistant here <path> [name]`                    | Copy a box file to `/workspace/ai/` for the host                                                                                                  |
 | `assistant wd run --app <cmd> --shot out.png ...` | **WayDriver**: isolated Mutter session, real PNG, AT-SPI (`--click`, `--click-text`, `--read` xpath, `--set-text`, `--press`, `--xml`, `--sleep`) |
 
 Invocation from here: `ssh ubuntu-arm 'assistant shot /workspace/ai/s.png'`. The box repo also
@@ -83,11 +83,11 @@ stdio, 2024-11-05) exposing every `assistant` subcommand as a tool. Register on 
 
 ## Troubleshooting quick map
 
-| Symptom | Move |
-|---|---|
+| Symptom                                      | Move                                                                                                                  |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | SSH "REMOTE HOST IDENTIFICATION HAS CHANGED" | Container recreated → local box: `ssh-keygen -R "[127.0.0.1]:2222"`, retry (box is the user's own; confirm if remote) |
-| SSH "Permission denied" | Key revoked (volume reset) → `sshpass -p admin ssh-copy-id ubuntu-arm` (or password auth) |
-| Box down | `make install` / `make up` in the box repo — never start Docker from this repo |
-| App launched but invisible | `assistant status` → X session OK? → `assistant windows` → `/tmp/<binary>.log` |
-| `assistant shot` empty | Wait 2–4 s, re-shoot; llvmpipe paints lazily. OCR twice before concluding |
-| Port `:1420` busy for `--dev` | Kill the remote Vite via `make linux-stop`, or use the standalone binary instead |
+| SSH "Permission denied"                      | Key revoked (volume reset) → `sshpass -p admin ssh-copy-id ubuntu-arm` (or password auth)                             |
+| Box down                                     | `make install` / `make up` in the box repo — never start Docker from this repo                                        |
+| App launched but invisible                   | `assistant status` → X session OK? → `assistant windows` → `/tmp/<binary>.log`                                        |
+| `assistant shot` empty                       | Wait 2–4 s, re-shoot; llvmpipe paints lazily. OCR twice before concluding                                             |
+| Port `:1420` busy for `--dev`                | Kill the remote Vite via `make linux-stop`, or use the standalone binary instead                                      |

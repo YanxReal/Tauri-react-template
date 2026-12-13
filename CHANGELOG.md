@@ -2,8 +2,8 @@
 
 > Bilingual router — the full history lives in the mirrored docs (same content, same structure).
 
-| Language | Changelog |
-|---|---|
+| Language   | Changelog                                      |
+| ---------- | ---------------------------------------------- |
 | 🇬🇧 English | [`docs/en/changelog.md`](docs/en/changelog.md) |
 | 🇪🇸 Español | [`docs/es/changelog.md`](docs/es/changelog.md) |
 

@@ -8,15 +8,22 @@
 
 `make install-tauri-cli` must build offline from repo contents only, and the
 sources stay readable/grep-able in place. Dropped already: the
-`[patch.crates-io] cargo-mobile2` section + copy — 2.12.0 requires
-`cargo-mobile2 ^0.22.5` (has the Xcode 27 fix upstream).
+`[patch.crates-io] cargo-mobile2` section + copy — 2.13.0 requires
+`cargo-mobile2 ^0.23.0` (has the Xcode 27 fix upstream, since 0.22.5).
+
+**The vendor lockfile stays stock — do not `cargo update` it.** A full update
+(309 crates) breaks the CLI build: `minisign` changed the
+`generate_encrypted_keypair` signature in a minor bump and the upstream
+2.13.0 code no longer compiles against it (E0061 in
+`helpers::updater_signature`, verified 2026-12-12). The lock refreshes only
+via the next rebase onto a newer stock crate.
 
 ## MOD-1 — `fallback_options()` for standalone IDE builds
 
-**Where:** `src/mobile/mod.rs` — `fallback_options` ~:561, fallback inside
-`fetch_options` ~:584-607 (anchors move per version).
+**Where:** `src/mobile/mod.rs` — `fallback_options` ~:564, fallback inside
+`fetch_options` ~:580-612 (anchors move per version).
 
-Stock: the IDE build phase asks a *parent* `tauri ios|android dev|build`
+Stock: the IDE build phase asks a _parent_ `tauri ios|android dev|build`
 process for options over a WebSocket handshake. Opened directly from Xcode,
 no parent ever ran → server file missing → stock fails.
 
@@ -30,22 +37,26 @@ This is what makes the `debug`/`release` Xcode configs work standalone.
 (restructured around `OptionsServerInfo { addr, token }`). Re-read the current
 fn and re-apply the three `let Ok(...) else return fallback` + final
 `unwrap_or_else(fallback_options)` touch points. The now-unused `not_running`
-closure must go (else a warning).
+closure must go (else a warning). In 2.13.0 `fetch_options` is unchanged
+upstream (only `TargetDevice` gained a `target` field), so the same three
+touch points apply at the new anchors.
 
 ## MOD-2 — unified `_Apple` target lookup
 
-**Where:** `src/mobile/ios/mod.rs:570,637`, `src/mobile/ios/project.rs:182`.
+**Where:** `src/mobile/ios/mod.rs:599,666`, `src/mobile/ios/project.rs:182`.
 
 Stock looks up the Xcode scheme/target/creates a `*_iOS` dir. Our Xcode project
 is ONE unified target `<app>_Apple` (iOS + macOS, see `apple.xcconfig`), so
 both lookups use `_Apple` and `project.rs` creates `*_Apple`.
 
 **Porting notes:** trivial string change, but verify upstream didn't add more
-`_iOS` lookups; `grep -n _iOS src/mobile/ios/` must print NOTHING after.
+`_iOS` lookups; `grep -n _iOS src/mobile/ios/` must print NOTHING after in lookup code —
+except 2.13.0's `parse_bundle_entitlements` test data in `build.rs:839,842`
+(`"target": "app_iOS"`), which is a test fixture, not a lookup site.
 
 ## MOD-3 — simplified `{{app.name}}` path replacement
 
-**Where:** `src/mobile/ios/project.rs:142`.
+**Where:** `src/mobile/ios/project.rs:144` (ours; the stock site is unchanged in 2.13.0).
 
 Stock walks path components and replaces only the FIRST containing
 `{{app.name}}`. Ours replaces on the whole path string (covers nested template
@@ -160,22 +171,21 @@ from sources entirely.
    icon sets — keep them brand-less); `diff` stock-vs-ours `project.yml` for
    portable upstream fixes. MOD-4 (`MainActivity.kt`) and MOD-5 (`project.yml`
    rustup cargo phase) are part of the same overlay.
-3b. Icon flow note: post-init icon regeneration lives in `scripts/mobile/`
-    (outside the CLI) — after a rebase, verify `apple-xcode.sh` /
-    `android-autogen.sh` still call `mobile-icons-regen.sh` and that a fresh
-    `gen/` carries the user's `branding/icon-1024.png` (spot-check the iOS
-    AppIcon-1024 PNG hash against the composite reference).
+   3b. Icon flow note: post-init icon regeneration lives in `scripts/mobile/`
+   (outside the CLI) — after a rebase, verify `apple-xcode.sh` /
+   `android-autogen.sh` still call `mobile-icons-regen.sh` and that a fresh
+   `gen/` carries the user's `branding/icon-1024.png` (spot-check the iOS
+   AppIcon-1024 PNG hash against the composite reference).
 4. Delete the old vendor dir. Update pins: `package.json` (`@tauri-apps/cli`),
    `scripts/Xcode/apple-xcode.sh` (`TMPL_DIR`, `CARGO_TAURI`), `Makefile`
    `install-tauri-cli`, `scripts/README.md`.
 5. `pnpm install`, `make install-tauri-cli`, verify `cargo-tauri --version` +
    `cargo-mobile2` in the vendor `Cargo.lock`.
-5b. Vendor tests must be green: `cargo test --lib` in the vendor tree (119
-    tests). The `helpers::pbxproj` tests need the upstream fixtures that
-    crates.io omits — `tests/fixtures/pbxproj/project.pbxproj` +
-    `snapshots/tauri_cli__helpers__pbxproj__tests__*.snap` (fetch from the
-    `tauri-cli-v<ver>` git tag). Keep them when re-vendoring, and re-align the
-    MOD-1 assertion in `src/mobile/mod.rs` if upstream changes
-    `fetch_options` semantics again.
+   5b. Vendor tests must be green: `cargo test --lib` in the vendor tree (130 tests in 2.13.0; was 119 in 2.12.0). The `helpers::pbxproj` tests need the upstream fixtures that
+   crates.io omits — `tests/fixtures/pbxproj/project.pbxproj` +
+   `snapshots/tauri_cli__helpers__pbxproj__tests__*.snap` (fetch from the
+   `tauri-cli-v<ver>` git tag). Keep them when re-vendoring, and re-align the
+   MOD-1 assertion in `src/mobile/mod.rs` if upstream changes
+   `fetch_options` semantics again.
 6. Update `docs/en|es/mobile.md`, `README.md`, `scripts/README.md` (EN/ES
    parity). Run full checks.

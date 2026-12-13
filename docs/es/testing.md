@@ -52,15 +52,15 @@ PATH="/opt/homebrew/opt/llvm/bin:$PATH" \
 
 La automatización no ve píxeles. Tras los gates, verifica en un **bundle real por SO** (`pnpm tauri:build`, `make build-linux` / `make linux-release` — Linux vía la skill `linux-build` —, `scripts/build-windows.sh`):
 
-| Check | macOS | Windows | Linux |
-|---|---|---|---|
-| Arranca, sin errores | ✓ | ✓ | ✓ |
-| Arrastre por la banda del header | ✓ | ✓ | ✓ |
-| Resize de bordes/esquinas | ✓ (+ traffic lights en vivo) | ✓ | ✓ (borde de 8px de la app) |
-| Caption buttons (min/max/cerrar) | traffic lights | ✓ + hover Snap | ✓ |
-| Scroll 0↔max, sin jank | ✓ | ✓ (barra overlay) | ✓ |
-| Sin zoom (doble-tap, Ctrl+rueda, pinch) | ✓ | ✓ | ✓ |
-| El toggle de tema sigue en todo | ✓ | ✓ | ✓ (sin marco nativo que seguir) |
+| Check                                   | macOS                        | Windows           | Linux                           |
+| --------------------------------------- | ---------------------------- | ----------------- | ------------------------------- |
+| Arranca, sin errores                    | ✓                            | ✓                 | ✓                               |
+| Arrastre por la banda del header        | ✓                            | ✓                 | ✓                               |
+| Resize de bordes/esquinas               | ✓ (+ traffic lights en vivo) | ✓                 | ✓ (borde de 8px de la app)      |
+| Caption buttons (min/max/cerrar)        | traffic lights               | ✓ + hover Snap    | ✓                               |
+| Scroll 0↔max, sin jank                  | ✓                            | ✓ (barra overlay) | ✓                               |
+| Sin zoom (doble-tap, Ctrl+rueda, pinch) | ✓                            | ✓                 | ✓                               |
+| El toggle de tema sigue en todo         | ✓                            | ✓                 | ✓ (sin marco nativo que seguir) |
 
 Testea siempre también el perfil **release**: `prevent-default` (`Flags::debug()`) solo bloquea los defaults del webview ahí.
 

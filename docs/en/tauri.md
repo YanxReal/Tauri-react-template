@@ -15,14 +15,14 @@ tauri::generate_handler![
 ]
 ```
 
-| Command | Signature | Description |
-|---------|-----------|-------------|
-| `greet` | `fn greet(name: &str) -> String` | Returns greeting (demo) — `lib.rs:16` |
-| `platform_info` | `fn platform_info() -> String` | Returns `platform::current_platform()` — `lib.rs:21` |
-| `window_effects_set` | `fn window_effects_set(window, enabled: bool, dark: Option<bool>) -> Result<(), String>` | Applies/clears native translucency — `lib.rs:174` |
-| `start_window_resize` | `fn start_window_resize(window, direction: String) -> Result<(), String>` | Linux frameless: maps a GDK edge name to `begin_resize_drag` — `lib.rs:134` |
-| `set_status_bar_style` | `fn set_status_bar_style(dark: bool) -> Result<(), String>` | Android: status-bar icon contrast via JNI (`MainActivity.setStatusBarDark`) — `lib.rs:198` |
-| `set_linux_theme` | `fn set_linux_theme(dark: bool) -> Result<(), String>` | Linux: pushes the app's resolved theme into GTK (`gtk-application-prefer-dark-theme`) so WebKitGTK scrollbars/controls match the app, not the system — `lib.rs:218` |
+| Command                | Signature                                                                                | Description                                                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `greet`                | `fn greet(name: &str) -> String`                                                         | Returns greeting (demo) — `lib.rs:16`                                                                                                                               |
+| `platform_info`        | `fn platform_info() -> String`                                                           | Returns `platform::current_platform()` — `lib.rs:21`                                                                                                                |
+| `window_effects_set`   | `fn window_effects_set(window, enabled: bool, dark: Option<bool>) -> Result<(), String>` | Applies/clears native translucency — `lib.rs:174`                                                                                                                   |
+| `start_window_resize`  | `fn start_window_resize(window, direction: String) -> Result<(), String>`                | Linux frameless: maps a GDK edge name to `begin_resize_drag` — `lib.rs:134`                                                                                         |
+| `set_status_bar_style` | `fn set_status_bar_style(dark: bool) -> Result<(), String>`                              | Android: status-bar icon contrast via JNI (`MainActivity.setStatusBarDark`) — `lib.rs:198`                                                                          |
+| `set_linux_theme`      | `fn set_linux_theme(dark: bool) -> Result<(), String>`                                   | Linux: pushes the app's resolved theme into GTK (`gtk-application-prefer-dark-theme`) so WebKitGTK scrollbars/controls match the app, not the system — `lib.rs:218` |
 
 Frontend usage (`apps/web/src/App.tsx:37`):
 
@@ -57,14 +57,20 @@ Platform dispatch for `set_window_effect` (`lib.rs:30`):
   },
   "app": {
     "macOSPrivateApi": true,
-    "windows": [{
-      "title": "Tauri-react-template",
-      "width": 1024, "height": 768,
-      "minWidth": 800, "minHeight": 600,
-      "dragDropEnabled": false,
-      "zoomHotkeysEnabled": false
-    }],
-    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'" }
+    "windows": [
+      {
+        "title": "Tauri-react-template",
+        "width": 1024,
+        "height": 768,
+        "minWidth": 800,
+        "minHeight": 600,
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'"
+    }
   }
 }
 ```

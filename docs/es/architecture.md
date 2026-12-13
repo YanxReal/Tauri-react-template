@@ -42,7 +42,7 @@
 │   ├── capabilities/        # permisos Tauri v2
 │   ├── src/{lib.rs,main.rs,platform/}
 │   ├── Info.plist           # plantilla (fuente macOS + iOS)
-│   └── vendor/              # tauri-cli 2.12.0 + templates (ver .claude/skills/tauri-cli-rebase/references/mods.md)
+│   └── vendor/              # tauri-cli 2.13.0 + templates (ver .claude/skills/tauri-cli-rebase/references/mods.md)
 ├── scripts/                 # build-*.sh, Xcode/
 └── biome.json · turbo.json · pnpm-workspace.yaml · Makefile · AGENTS.md
 ```
@@ -65,11 +65,11 @@ La base `tauri.conf.json:1` tiene `build`, ventanas comunes y bundle. Los overla
 
 ## Entry points
 
-| Plataforma | Entrada |
-|---|---|
-| Desktop | `main.rs` → `run()` en `lib.rs` |
-| macOS (Xcode) | `main.mm` → `start_app()` (FFI, `#[no_mangle]`) |
-| Móvil | `#[cfg_attr(mobile, tauri::mobile_entry_point)]` sobre `run()` |
+| Plataforma    | Entrada                                                        |
+| ------------- | -------------------------------------------------------------- |
+| Desktop       | `main.rs` → `run()` en `lib.rs`                                |
+| macOS (Xcode) | `main.mm` → `start_app()` (FFI, `#[no_mangle]`)                |
+| Móvil         | `#[cfg_attr(mobile, tauri::mobile_entry_point)]` sobre `run()` |
 
 ## Quality gates
 

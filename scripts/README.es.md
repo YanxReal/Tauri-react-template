@@ -19,18 +19,18 @@ Relacionado: [`docs/es/scripts.md`](../../docs/es/scripts.md) (referencia de fla
 
 ## 📋 Inventario
 
-| Script | Propósito |
-|---|---|
-| Skill `.claude/skills/linux-build/` | **Bundles Linux por SSH** (la única vía Linux: caja Docker en macOS/Windows). Solo SSH — sync con rsync sin `.git` (sin clonar), nunca gestiona el contenedor. Script: `.claude/skills/linux-build/scripts/linux-build.sh`; perfiles `--release`/`--debug` (debug = `--no-bundle`), extras `--dev`, `--run`, `--verify` (assistant shot/ocr), `--fetch`, `--logs`, `--stop` |
-| `scripts/build-windows.sh` | Cross-compile Windows x64 desde macOS/Linux (`cargo-xwin` + NSIS) |
-| Skill `.claude/skills/tauri-cli-rebase/` | Rebase del `tauri-cli` vendoreado — re-aplica las 5 modificaciones locales (MOD-1..MOD-5) semánticamente sobre una versión stock nueva (`.claude/skills/tauri-cli-rebase/references/mods.md`) |
-| `scripts/Xcode/apple-xcode.sh` | Regenera `src-tauri/gen/apple` (init del CLI vendoreado, branding-aware); `--build` además compila sim iOS + host macOS |
-| `scripts/Android/android-autogen.sh` | Regenera `src-tauri/gen/android` (init del CLI vendoreado, branding-aware, Linux/Win/macOS + `.cmd`); `--build` además compila el APK debug |
-| `scripts/Xcode/xcode-dev.command` | Ayuda dev unificada — `server` (Vite visible `:1420` + HMR, por defecto) o `parent` (`tauri ios dev --open` IPC completo) |
-| `scripts/install-skills.sh` (+ `.cmd`) | Instala todas las agent skills del proyecto; el `.cmd` es el launcher de Windows (corre el `.sh` vía Git Bash) |
-| `scripts/branding-update.sh` | `make rebrand` — propaga la identidad de `branding.json` a todos lados (configs, Cargo/package, title/og de index.html, favicon desde el máster) |
-| `scripts/check-docs-parity.sh` / `scripts/check-agents-anchors.sh` | Guardas de `make check-docs`: espejo EN/ES (ficheros, estructura, router, interpolación i18n) + deriva de anclas `file:line` |
-| `scripts/mobile/icon-composite.swift` / `icon-flat.swift` | Componen los iconos de marketing iOS 1024 desde el máster / generan los placeholders neutros del template |
+| Script                                                             | Propósito                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill `.claude/skills/linux-build/`                                | **Bundles Linux por SSH** (la única vía Linux: caja Docker en macOS/Windows). Solo SSH — sync con rsync sin `.git` (sin clonar), nunca gestiona el contenedor. Script: `.claude/skills/linux-build/scripts/linux-build.sh`; perfiles `--release`/`--debug` (debug = `--no-bundle`), extras `--dev`, `--run`, `--verify` (assistant shot/ocr), `--fetch`, `--logs`, `--stop` |
+| `scripts/build-windows.sh`                                         | Cross-compile Windows x64 desde macOS/Linux (`cargo-xwin` + NSIS)                                                                                                                                                                                                                                                                                                           |
+| Skill `.claude/skills/tauri-cli-rebase/`                           | Rebase del `tauri-cli` vendoreado — re-aplica las 5 modificaciones locales (MOD-1..MOD-5) semánticamente sobre una versión stock nueva (`.claude/skills/tauri-cli-rebase/references/mods.md`)                                                                                                                                                                               |
+| `scripts/Xcode/apple-xcode.sh`                                     | Regenera `src-tauri/gen/apple` (init del CLI vendoreado, branding-aware); `--build` además compila sim iOS + host macOS                                                                                                                                                                                                                                                     |
+| `scripts/Android/android-autogen.sh`                               | Regenera `src-tauri/gen/android` (init del CLI vendoreado, branding-aware, Linux/Win/macOS + `.cmd`); `--build` además compila el APK debug                                                                                                                                                                                                                                 |
+| `scripts/Xcode/xcode-dev.command`                                  | Ayuda dev unificada — `server` (Vite visible `:1420` + HMR, por defecto) o `parent` (`tauri ios dev --open` IPC completo)                                                                                                                                                                                                                                                   |
+| `scripts/install-skills.sh` (+ `.cmd`)                             | Instala todas las agent skills del proyecto; el `.cmd` es el launcher de Windows (corre el `.sh` vía Git Bash)                                                                                                                                                                                                                                                              |
+| `scripts/branding-update.sh`                                       | `make rebrand` — propaga la identidad de `branding.json` a todos lados (configs, Cargo/package, title/og de index.html, favicon desde el máster)                                                                                                                                                                                                                            |
+| `scripts/check-docs-parity.sh` / `scripts/check-agents-anchors.sh` | Guardas de `make check-docs`: espejo EN/ES (ficheros, estructura, router, interpolación i18n) + deriva de anclas `file:line`                                                                                                                                                                                                                                                |
+| `scripts/mobile/icon-composite.swift` / `icon-flat.swift`          | Componen los iconos de marketing iOS 1024 desde el máster / generan los placeholders neutros del template                                                                                                                                                                                                                                                                   |
 
 Inputs de build de apoyo (no son scripts, pero parte del sistema):
 
@@ -40,16 +40,16 @@ Inputs de build de apoyo (no son scripts, pero parte del sistema):
 
 ## 🔨 Build por SO
 
-| Script | Qué hace |
-|---|---|
+| Script                                              | Qué hace                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.claude/skills/linux-build/scripts/linux-build.sh` | Bundles Linux más compilar/lanzar/verificar. **Solo SSH** (`--remote [HOST]`); `--release`/`--debug` (debug = `--no-bundle`), `--verify` (assistant windows/shot/ocr + PNG a `dist-linux/`), extras `--dev`, `--run`, `--fetch`, `--logs`, `--stop`. Flags completos: `docs/es/scripts.md`. |
-| `scripts/build-windows.sh` | Cross-compile Windows x64 desde macOS/Linux (`cargo-xwin` + NSIS). Setup una sola vez: `brew install llvm lld makensis`, `cargo install cargo-xwin --locked`, `rustup target add x86_64-pc-windows-msvc`. MSI/WiX necesita host Windows. |
+| `scripts/build-windows.sh`                          | Cross-compile Windows x64 desde macOS/Linux (`cargo-xwin` + NSIS). Setup una sola vez: `brew install llvm lld makensis`, `cargo install cargo-xwin --locked`, `rustup target add x86_64-pc-windows-msvc`. MSI/WiX necesita host Windows.                                                    |
 
 ## 📱 Xcode unificado (iOS + macOS en UN target)
 
 La fuente de verdad del proyecto Xcode es el template:
 
-    src-tauri/vendor/tauri-cli-2.12.0/templates/mobile/ios/
+    src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios/
 
 `src-tauri/gen/apple` se regenera **completo** desde ahí (gitignored, NO persiste):
 
@@ -158,7 +158,7 @@ Sin team configurado el grep no debe devolver nada (elección manual).
 
 ## 🧰 CLI
 
-El `cargo-tauri` para flujos iOS se compila del `tauri-cli 2.12.0`
+El `cargo-tauri` para flujos iOS se compila del `tauri-cli 2.13.0`
 vendoreado (stock + 3 retoques locales: fallback standalone, target `_Apple`
 — ver `.claude/skills/tauri-cli-rebase/references/mods.md`):
 
@@ -170,8 +170,8 @@ cargo tauri ios dev "iPhone 18 Pro"
 Para operaciones stock puntuales (sin retoques locales):
 
 ```bash
-pnpm dlx @tauri-apps/cli@2.12.0 ios build --target aarch64-sim --debug
-pnpm dlx @tauri-apps/cli@2.12.0 android build --debug --target aarch64
+pnpm dlx @tauri-apps/cli@2.13.0 ios build --target aarch64-sim --debug
+pnpm dlx @tauri-apps/cli@2.13.0 android build --debug --target aarch64
 ```
 
 ### Hot reload (IPC completo) — `tauri ios dev`

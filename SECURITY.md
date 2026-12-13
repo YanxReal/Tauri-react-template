@@ -5,10 +5,10 @@ publish an app built from it, harden it first (see checklist below).
 
 ## Supported versions
 
-| Version | Supported |
-|---|---|
-| `master` (working tree) | ✅ |
-| Anything older | ❌ (rebase onto `master`) |
+| Version                 | Supported                 |
+| ----------------------- | ------------------------- |
+| `master` (working tree) | ✅                        |
+| Anything older          | ❌ (rebase onto `master`) |
 
 There is no LTS: the template moves fast and fixes land on `master`.
 

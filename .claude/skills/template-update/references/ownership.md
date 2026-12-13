@@ -12,7 +12,9 @@ Paths are classified at update time. A path the user has **diverged from the tem
 is treated as user-customized (see below) even if it "belongs" to a template-owned bucket.
 
 ### Template-owned (`A`) — the template may replace/migrate these
+
 `A-safe` (tooling, configs-agnostic, docs, vendored CLI):
+
 - `scripts/`, `Makefile`, `.github/`, `.claude/`, `.vscode/`, `.husky/`, `src-tauri/vendor/`
 - `docs/` (both `en/` + `es/` trees; keep parity), root `README*.md`, `CHANGELOG.md`
 - `src-tauri/vendor/` (rebased template CLI), `src-tauri/Info.plist`, `Assets.xcassets`
@@ -20,16 +22,19 @@ is treated as user-customized (see below) even if it "belongs" to a template-own
   `turbo.json`, `tsconfig*.json`, `package.json` (careful: build scripts only)
 
 `A-component` (vendored UI, registry-backed):
+
 - `packages/ui/src/components/**` — vendored from the einui registry
   (`https://ui.eindev.ir/r/{name}.json`) and shadcn. Prefer re-vendoring over hand-diff.
   A component the user customized must NOT be silently overwritten.
 
 `A-config` (per-OS configs) — **JSON-merge, never replace**:
+
 - `src-tauri/tauri.conf.json`, `tauri.macos.conf.json`, `tauri.windows.conf.json`,
   `tauri.linux.conf.json`, `tauri.ios.conf.json`, `tauri.android.conf.json`
 - `src-tauri/capabilities/*.json`
 
 ### User-owned (`B`) — read-only unless explicitly consented per file
+
 - `apps/web/src/**` (App.tsx, layout/, pages, hooks/, components the user added)
 - `src-tauri/src/**` (lib.rs, `platform/**` — the user's commands and native logic)
 - `.env`, `.env.local`, `.env.*`, `scripts/.team-id`, `scripts/.env*`
@@ -38,8 +43,10 @@ is treated as user-customized (see below) even if it "belongs" to a template-own
 - Any file/path the user created that is not in the template's `git ls-files`
 
 ### B-adjacent (interface the user's code consumes) — high care
+
 Paths that define APIs/contracts the user's `B` code calls. Updating them can break the
 app even though they're "template files". Handle as `B` risk:
+
 - `apps/web/src/components/layout/native-chrome.ts` (drag/resize API)
 - `apps/web/src/components/layout/*.tsx` that the user imports
 - `apps/web/src/i18n/locales/en.json` + `es.json` (key contract)

@@ -1,8 +1,9 @@
 ---
+
 name: Template Adopt
 description: Adopt the Tauri-react-template architecture into an ALREADY-BUILT project (either an old template-based app needing renewal, or an independent Tauri app) WITHOUT breaking the user's code, renames, languages, or customizations. Full-scope adoption (UI, native-feel, i18n, tooling/skills/docs) with a strict, reversible, consent-gated protocol. Use when the user says "adopt the template into my project", "bring my existing app up to the template", "use the template in my already-made project", "migrate my app to this template", or similar.
 metadata:
-  opencode/autoinvoke: false
+opencode/autoinvoke: false
 ---
 
 # Template Adopt
@@ -14,8 +15,8 @@ template to a newer template version, sharing git history). Here there is usuall
 baseline**: we must inventory the user's project, lay the template's capes on top, and never
 damage the user's code, identifiers, languages, or customizations.
 
-> **Prime directive:** the user's existing project is sovereign. The template is the *upstream
-> capes* placed around it — never a replacement. If you cannot prove a file is template-owned
+> **Prime directive:** the user's existing project is sovereign. The template is the _upstream
+> capes_ placed around it — never a replacement. If you cannot prove a file is template-owned
 > additive, treat it as user-owned and STOP to ask.
 
 ---
@@ -59,11 +60,14 @@ If all clear, continue.
 1. `git status --porcelain` → empty (else stop).
 2. `$BASE="$(git rev-parse HEAD)"`
 3. Lightweight restore tag:
+
    ```bash
    git tag "template-adopt/pre" "$BASE"
    ```
+
    Undo anytime with `git reset --hard template-adopt/pre`.
 4. Record the tracked file set + the user's identifiers + all locales:
+
    ```bash
    mkdir -p .tmp/template-adopt
    git ls-files > .tmp/template-adopt/tracked-before.txt
@@ -76,6 +80,7 @@ If all clear, continue.
 ## 3. Inventory the user's work — "what must NOT be touched"
 
 ### 3a. **Languages (protect ALL of them)** — this is a hard rule
+
 List **every** i18n locale the user has. Any locale beyond the template's own (`en`, `es`) —
 e.g. `fr`, `de`, `ja`… the user's added languages — is **user-owned and never touched, added,
 renamed, or emptied**. Also protect any locale they customized even for `en`/`es`.
@@ -85,6 +90,7 @@ Use `references/i18n-protection.md` and `scripts/detect-locales.sh`. Principle: 
 translation, never adds its own locale, and never drops a language the user has.
 
 ### 3b. **Identity**
+
 Preserve and NEVER re-brand: `productName`, `identifier`, `crate`/`lib_name`, bundle IDs, window
 titles, and `branding.json` (name, version, authors, `icons.master`) with its
 `branding/icon-1024.png` master. The template adds its architecture under the user's identity —
@@ -95,6 +101,7 @@ already run; `tauri icon <master>` + the iOS 1024 trio composite). If the user h
 ask for one before touching `gen/`.
 
 ### 3c. **User code**
+
 Pages, hooks, React components the user wrote, their `#[tauri::command]`s, their Rust logic in
 `lib.rs`/`platform/**`, their `.env*`, their `capabilities/` — all read-only unless explicitly
 consented per file.
@@ -105,11 +112,11 @@ consented per file.
 
 Using `references/ownership.md`, classify the template's capes that we intend to add:
 
-| Bucket | What | Default action |
-|--------|------|----------------|
-| `additive` | New template-owned layers (e.g. `packages/ui` components, docs, skills, scripts, Makefile targets, `.claude/`) that don't exist in the user project | Copy in untouched |
-| `merge` | Paths that exist in BOTH the user project and the template (configs `tauri*.conf.json`, `Cargo.toml`, `index.html`, `globals.css`, `main.tsx`, i18n config, `App.tsx`) | Conservatively merge **preserving user identity/code**, add template keys/capes, ask on any collision |
-| `skip/user` | User-owned, or a template cape whose host the user owns | Do not touch |
+| Bucket      | What                                                                                                                                                                   | Default action                                                                                        |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `additive`  | New template-owned layers (e.g. `packages/ui` components, docs, skills, scripts, Makefile targets, `.claude/`) that don't exist in the user project                    | Copy in untouched                                                                                     |
+| `merge`     | Paths that exist in BOTH the user project and the template (configs `tauri*.conf.json`, `Cargo.toml`, `index.html`, `globals.css`, `main.tsx`, i18n config, `App.tsx`) | Conservatively merge **preserving user identity/code**, add template keys/capes, ask on any collision |
+| `skip/user` | User-owned, or a template cape whose host the user owns                                                                                                                | Do not touch                                                                                          |
 
 Produce a written plan table (path | bucket | action | risk) covering every intended change, and
 show it to the user. **Do not write a single file until the user approves the plan.**

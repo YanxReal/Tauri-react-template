@@ -1,8 +1,8 @@
 # Tauri React Template — multi-platform development
-# iOS CLI is the official tauri-cli 2.12.0 (ships cargo-mobile2 0.22.5 with
+# iOS CLI is the official tauri-cli 2.13.0 (ships cargo-mobile2 0.23.0 with
 # the Xcode 27 fix). The vendor keeps only the customized templates +
 # 3 local tweaks (standalone fallback + _Apple target); see
-# src-tauri/vendor/tauri-cli-2.12.0/templates/mobile/ios/project.yml.
+# src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios/project.yml.
 
 # Personal env (.env is gitignored): DEVELOPMENT_TEAM (iOS signing),
 # ANDROID_HOME/NDK_HOME (if custom), app vars. Loaded into make AND
@@ -85,7 +85,7 @@ dev\:web: ## Vite dev only (:1420)
 	pnpm --filter web dev
 
 # iOS simulator — correct target (aarch64-apple-ios-sim) + simctl.
-# The selector tells simulator vs physical apart via cargo-mobile2 0.22.5
+# The selector tells simulator vs physical apart via cargo-mobile2 0.23.0
 # (visibility_class filter). Simulators build with -sdk iphonesimulator +
 # simctl install/launch; physical devices with -sdk iphoneos + devicectl.
 dev\:ios: ## iOS simulator dev
@@ -136,8 +136,8 @@ linux-stop: ## Kill remote dev/app
 	LINUX_BUILD_REMOTE="$(LINUX_REMOTE)" LINUX_BUILD_DIR="$(LINUX_DIR)" $(SKILL_LINUX) --remote --stop
 
 install-tauri-cli: ## Build vendor CLI → ~/.cargo/bin/cargo-tauri
-	@echo "Building cargo-tauri 2.12.0 + local tweaks (standalone fallback, _Apple target) ..."
-	cd src-tauri/vendor/tauri-cli-2.12.0 && CARGO_TARGET_DIR=$(CURDIR)/src-tauri/target/tauri-cli cargo build --release
+	@echo "Building cargo-tauri 2.13.0 + local tweaks (standalone fallback, _Apple target) ..."
+	cd src-tauri/vendor/tauri-cli-2.13.0 && CARGO_TARGET_DIR=$(CURDIR)/src-tauri/target/tauri-cli cargo build --release
 	mkdir -p ~/.cargo/bin
 	install -m 755 src-tauri/target/tauri-cli/release/cargo-tauri ~/.cargo/bin/cargo-tauri
 	@echo "Installed ~/.cargo/bin/cargo-tauri — use 'cargo tauri ios dev' for physical iOS"

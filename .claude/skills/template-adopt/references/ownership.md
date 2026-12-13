@@ -2,7 +2,7 @@
 
 This is the source of truth the skill uses to classify every path during an ADOPTION. Keep it in
 step with the repo structure and the invariants in `AGENTS.md`. Mirrors the spirit of the
-`template-update` ownership map but from the *adoption* direction (bringing capes onto an existing
+`template-update` ownership map but from the _adoption_ direction (bringing capes onto an existing
 project).
 
 ---
@@ -12,13 +12,13 @@ project).
 These are what the template CAN offer. During adoption each cape lands in one of the buckets
 (additive / merge / skip-user).
 
-| Layer | Template-owned paths/features |
-|-------|-------------------------------|
-| **UI / components** | `packages/ui/src/components/**` (shadcn + glass-*), `packages/ui/src/lib/utils.ts`, `packages/ui/src/styles/globals.css` (as the theme startup), `packages/ui/vitest.config.ts`, `apps/web/vite.config.ts` alias |
-| **Native feel** | `src-tauri/tauri.conf.json` + `tauri.{macos,windows,linux,ios,android}.conf.json` (guards), `src-tauri/src/lib.rs` native commands/setup, `capabilities/`, `index.html` viewport/meta, `globals.css` guards |
-| **i18n** | `apps/web/src/i18n/config.ts`, `locales/en.json` + `locales/es.json` (template's own two), the i18n key contract the template uses |
-| **Tooling / skills / docs** | `scripts/**` (incl. `scripts/mobile/**` icon pipeline), `Makefile`, `.claude/skills/**`, `docs/{en,es}/**`, root `README*.md`, `CHANGELOG.md`, `.github/**`, `rust-toolchain.toml`, `biome.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig*` |
-| **Identity** (user-owned, never replaced) | `branding.json` (name, version, authors, `icons.master`) + `branding/icon-1024.png` (the icon master that `scripts/mobile/mobile-icons-regen.sh` feeds on) |
+| Layer                                     | Template-owned paths/features                                                                                                                                                                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **UI / components**                       | `packages/ui/src/components/**` (shadcn + glass-*), `packages/ui/src/lib/utils.ts`, `packages/ui/src/styles/globals.css` (as the theme startup), `packages/ui/vitest.config.ts`, `apps/web/vite.config.ts` alias                                   |
+| **Native feel**                           | `src-tauri/tauri.conf.json` + `tauri.{macos,windows,linux,ios,android}.conf.json` (guards), `src-tauri/src/lib.rs` native commands/setup, `capabilities/`, `index.html` viewport/meta, `globals.css` guards                                        |
+| **i18n**                                  | `apps/web/src/i18n/config.ts`, `locales/en.json` + `locales/es.json` (template's own two), the i18n key contract the template uses                                                                                                                 |
+| **Tooling / skills / docs**               | `scripts/**` (incl. `scripts/mobile/**` icon pipeline), `Makefile`, `.claude/skills/**`, `docs/{en,es}/**`, root `README*.md`, `CHANGELOG.md`, `.github/**`, `rust-toolchain.toml`, `biome.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig*` |
+| **Identity** (user-owned, never replaced) | `branding.json` (name, version, authors, `icons.master`) + `branding/icon-1024.png` (the icon master that `scripts/mobile/mobile-icons-regen.sh` feeds on)                                                                                         |
 
 ---
 
@@ -26,11 +26,11 @@ These are what the template CAN offer. During adoption each cape lands in one of
 
 For any target path `P`:
 
-| If… | Bucket |
-|-----|--------|
-| `P` is template-owned and does NOT exist in the user project | `additive` (copy in) |
-| `P` exists in BOTH template and user project, but the user's version is template-aligned or config-like (no heavy custom code) | `merge` (fuse conservatively) |
-| `P` exists and carries user code/decisions (pages, components they wrote, their commands, `.env*`, their capabilities, their extra locales) | `skip/user` (do not touch) |
+| If…                                                                                                                                         | Bucket                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `P` is template-owned and does NOT exist in the user project                                                                                | `additive` (copy in)          |
+| `P` exists in BOTH template and user project, but the user's version is template-aligned or config-like (no heavy custom code)              | `merge` (fuse conservatively) |
+| `P` exists and carries user code/decisions (pages, components they wrote, their commands, `.env*`, their capabilities, their extra locales) | `skip/user` (do not touch)    |
 
 Detection: use `git diff`/`git status` and `scripts/detect-project.sh`. When unsure, default to
 `skip/user` and ask.
