@@ -281,11 +281,15 @@ Windows is frameless again (`tauri.windows.conf.json:12` → `decorations: false
 - **Tauri 2.12 → 2.13** (runtime, npm CLI/API and a full vendored-CLI rebase with MOD-1..5 re-applied; the vendor lockfile stays stock — a full `cargo update` there breaks the build via a `minisign` API change): floors `tauri = "2.13"` / `tauri-build = "2.8"` in `Cargo.toml`, `gtk 0.18 → 0.19` on Linux (the `links` clash with tauri 2.13; the `cfg(linux)` APIs are unchanged), `rust-version 1.85 → 1.92` (new MSRV), `plugin-opener` 2.7.3, `cargo-mobile2` 0.23.0. The new GTK 0.19 stack also resolves the Dependabot `glib < 0.20` advisory (glib 0.22.x).
 - **Full dependency sweep**: JS to latest across the workspace (`i18next` 27 + `react-i18next` 18, `framer-motion` 15, `@testing-library/jest-dom` 8, `jsdom` 31, Radix minors, Biome 2.6 — its formatter now aligns Markdown tables, applied repo-wide — Vite 8.4, Vitest 5.1 and the rest), Rust lock fully updated (`cargo update`, 121 crates), Node pin 24 → 26 (`.nvmrc`/`.node-version`; `engines >=24` unchanged), CI actions bumped to latest majors (`checkout` v7, `setup-node` v7, `pnpm/action-setup` v6). `TEMPLATE_VERSION` → `v0.2.0` per the versioning policy (`docs/en/contributing.md:39`): behavior-altering pins a downstream must know about.
 
+### Template v0.2.1 — macOS fullscreen traffic lights
+
+- **Traffic lights are left to AppKit in native fullscreen**: `adjust_macos_traffic_lights` (`lib.rs:427`) and `needs_traffic_lights_update` (`lib.rs:522`) return early while `styleMask` contains `.fullScreen`. AppKit owns the dots in the auto-hiding menu-bar overlay and restores stock frames on exit; the 52px header-band targets pushed them below the bar in fullscreen. The 60 fps poll re-applies the docked targets on the first tick after exiting. Docs EN/ES + AGENTS §4 updated; `TEMPLATE_VERSION` → `v0.2.1`.
+
 ## Lessons for future changes
 
 - If you see `// HuLa fix`, that line survived multiple platform bugs. Read the commit before touching it.
 - Linux `backdrop-blur` is vetoed for a reason — any re-enable must handle DMABUF + NVIDIA + Wayland and keep RAM flat on resize.
-- Traffic lights: never remove one of the three mechanisms — each covers a different timing (general, macOS 26, live-drag).
+- Traffic lights: never remove one of the three mechanisms — each covers a different timing (general, macOS 26, live-drag). Fullscreen is AppKit-owned: never move the buttons while `.fullScreen` is set (`lib.rs:427` guard).
 - Linux titlebar: the window is frameless + opaque (`decorations: false`, `transparent: false`), square system corners by design — the CSD arc (latched `GtkHeaderBar`, `tauri-app` class, input shape) was removed deliberately on 2026-09-27. The app still draws its own titlebar (`header.tsx` + `WindowControls`) and the inner 8px edge still drives `begin_resize_drag` (`start_window_resize`). Never re-add radius CSS or a GTK provider to round the corners.
 - `src-tauri/gen/` is always disposable — the real Xcode source is `vendor/tauri-cli-*/templates/mobile/ios/` (now rebased on stock 2.13.0 + local tweaks; the mobile2 `[patch]` is gone since 0.22.5 shipped the Xcode 27 fix).
 

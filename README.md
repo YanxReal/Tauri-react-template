@@ -310,7 +310,7 @@ Box volumes live in the Ubuntu-arm-docker compose project (`admin-home`, `ssh-ho
 | Symptom                                 | Fix                                                                               |
 | --------------------------------------- | --------------------------------------------------------------------------------- |
 | Garbled terminal (`35;22;36M`)          | Use `make dev` (direct Vite, no Turbo TUI); `reset` to recover                    |
-| Traffic lights jump on resize           | Check HuLa trio (`lib.rs:205/331` + 60 fps poll) + Overlay config                 |
+| Traffic lights jump on resize           | Check HuLa trio (`lib.rs:403/547` + 60 fps poll) + Overlay config                 |
 | No caption buttons / Snap Layouts (Win) | Check `platform` resolve + `default.json` permits + `windows.json` decorum permit |
 | Yellow glitches / RAM on Linux          | Glass stays OFF (veto); keep `WEBKIT_DISABLE_DMABUF_RENDERER=1`                   |
 | Port 1420 in use                        | Kill the stray Vite before a dev build                                            |

@@ -421,6 +421,16 @@ fn adjust_macos_traffic_lights(window: &tauri::WebviewWindow) {
         return;
     };
 
+    // Native fullscreen: AppKit owns the dots (auto-hiding menu-bar overlay)
+    // and restores stock frames on exit. Applying the docked-window targets
+    // here pushes them below the bar; wait until the window is back.
+    if ns_window
+        .styleMask()
+        .contains(objc2_app_kit::NSWindowStyleMask::FullScreen)
+    {
+        return;
+    }
+
     // Avoid cumulative drift on live-resize: AppKit resets to ~12px, we grow
     // to ~15px. If already grown, do not add again (keeps dots from walking
     // right until they disappear).
@@ -506,6 +516,13 @@ fn needs_traffic_lights_update(window: &tauri::WebviewWindow) -> bool {
     else {
         return false;
     };
+    // Fullscreen: leave the dots to AppKit (see adjust_macos_traffic_lights).
+    if ns_window
+        .styleMask()
+        .contains(objc2_app_kit::NSWindowStyleMask::FullScreen)
+    {
+        return false;
+    }
     let targets = [
         (NSWindowButton::CloseButton, TRAFFIC_LIGHTS_X[0]),
         (NSWindowButton::MiniaturizeButton, TRAFFIC_LIGHTS_X[1]),

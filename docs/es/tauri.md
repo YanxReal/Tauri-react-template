@@ -2,11 +2,11 @@
 
 > **Audiencia:** devs Rust — comandos, setup por SO, plugins.
 
-Rust + Tauri v2. Entradas: `src-tauri/src/lib.rs:588` (`run()`) y `src-tauri/src/main.rs`.
+Rust + Tauri v2. Entradas: `src-tauri/src/lib.rs:605` (`run()`) y `src-tauri/src/main.rs`.
 
 ## Comandos
 
-Registrados en `lib.rs:635`:
+Registrados en `lib.rs:652`:
 
 ```rust
 tauri::generate_handler![
@@ -104,6 +104,7 @@ Overlays por OS (merged en build): `tauri.macos.conf.json`, `tauri.windows.conf.
 Contexto y fix en `docs/es/native-feel.md`. Implementación en `lib.rs:403`:
 
 - `adjust_macos_traffic_lights` (`lib.rs:403`) — mueve/agranda los 3 `NSWindowButton`s (targets `17.5/39.5/61.5`, histéresis `±0.6px`, `grow 3`, `shift_right 16` + `extra_gap`).
+- Fullscreen queda excluido (`lib.rs:427`): mientras `styleMask` contiene `.fullScreen`, tanto el ajuste como el detector de drift retornan antes — AppKit manda sobre los dots en la overlay de la barra de menús; los targets de ventana normal vuelven en el siguiente tick de 60 fps tras salir.
 - `traffic_lights_target_y` (`lib.rs:383`) — `y` absoluto para que el centro del dot caiga en `MACOS_HEADER_BAND / 2` (`lib.rs:365` = 26px, mitad del header de 52px de macOS). El frame vive en el superview del botón, que en macOS 26 **no está flipped**: hay que leer `isFlipped()` + la altura del contenedor en vez de asumir "distancia desde arriba".
 - `needs_traffic_lights_update` + `ensure_traffic_lights_observer` (`NSWindowDidResizeNotification`/`DidMove`) + **polling a 60 fps** (`NSTimer` en `NSRunLoopCommonModes`) durante `NSEventTrackingRunLoopMode` (live-resize).
 - `setAutoresizingMask(0)` evita que AppKit vuelva a resetear.
@@ -118,17 +119,17 @@ Contexto y fix en `docs/es/native-feel.md`. Implementación en `lib.rs:403`:
 
 ## Windows — titlebar overlay frameless (`tauri-plugin-decorum`)
 
-`tauri.windows.conf.json:12` → `decorations: false`: la ventana es frameless y la titlebar la dibuja la app (modelo Edge / VS Code). `setup()` llama a `create_overlay_titlebar()` (`lib.rs:686`) del plugin de la comunidad [decorum](https://github.com/clearlysid/tauri-plugin-decorum), registrado solo en Windows (`lib.rs:632`). `transparent: true` se mantiene para que Mica / `window_effects_set` siga viéndose.
+`tauri.windows.conf.json:12` → `decorations: false`: la ventana es frameless y la titlebar la dibuja la app (modelo Edge / VS Code). `setup()` llama a `create_overlay_titlebar()` (`lib.rs:703`) del plugin de la comunidad [decorum](https://github.com/clearlysid/tauri-plugin-decorum), registrado solo en Windows (`lib.rs:649`). `transparent: true` se mantiene para que Mica / `window_effects_set` siga viéndose.
 
 Los caption buttons son React (`apps/web/src/components/layout/window-controls.tsx:37`, renderizados por `header.tsx:227`); el hover de 620 ms sobre maximizar invoca `plugin:decorum|show_snap_overlay` (`window-controls.tsx:111`) para abrir el flyout de Snap Layouts de Windows 11. Permisos: `capabilities/default.json:15` (`allow-minimize` / `allow-close` / `allow-is-maximized`) + `capabilities/default.json:18` (`allow-set-focus`, lo exige la cadena `setFocus().then(invoke(...))`) + `capabilities/windows.json:7` (`decorum:allow-show-snap-overlay`, `platforms: ["windows"]` — el plugin es dep `cfg(windows)`, así que un `cargo check` en macOS/Linux rechazaría el permiso si viviera en `default.json`).
 
 `tauri.windows.conf.json:13` → `scrollBarStyle: "fluentOverlay"`: WebView2 dibuja la scrollbar **overlay** (pastilla fina, se auto-oculta, flota sobre el contenido) en vez de la barra clásica con carril y botones de flecha. Necesita WebView2 Runtime >= 125.0.2535.41 y fuera de Windows no hace nada. Cambio hermano obligatorio: el contenedor de scroll es `.app-scroll` (solo contenido), así la barra nunca le roba ancho al header — ver `native-feel.md`.
 
-`lib.rs:682` — `DwmSetWindowAttribute(DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND)` en Windows 11 (solo en deps `target_os = "windows"` — `Cargo.toml:62`): una ventana frameless es cuadrada por defecto, así que esta llamada es la que mantiene las esquinas redondeadas. Razonamiento completo en `docs/es/native-feel.md`.
+`lib.rs:699` — `DwmSetWindowAttribute(DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND)` en Windows 11 (solo en deps `target_os = "windows"` — `Cargo.toml:62`): una ventana frameless es cuadrada por defecto, así que esta llamada es la que mantiene las esquinas redondeadas. Razonamiento completo en `docs/es/native-feel.md`.
 
 ## Entrada desktop vs móvil
 
-- Desktop: `run()` vía `main.rs` → `lib.rs:588`.
+- Desktop: `run()` vía `main.rs` → `lib.rs:605`.
 - Target unificado iOS/macOS Xcode: `start_app()` (`lib.rs:349`, `#[no_mangle] extern "C"`) llamado desde `main.mm` del proyecto Xcode generado. Requerido para `cargo check --target aarch64-apple-ios`.
 - Entrada móvil `#[cfg_attr(mobile, tauri::mobile_entry_point)]` envuelve `run()`.
 

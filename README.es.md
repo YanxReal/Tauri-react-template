@@ -310,7 +310,7 @@ Los volúmenes de la caja viven en el compose de Ubuntu-arm-docker (`admin-home`
 | Síntoma                                  | Arreglo                                                                                    |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Terminal garbled (`35;22;36M`)           | Usa `make dev` (Vite directo, sin TUI de Turbo); `reset` para recuperar                    |
-| Traffic lights saltan en resize          | Revisa el trío HuLa (`lib.rs:205/331` + poll 60 fps) + config Overlay                      |
+| Traffic lights saltan en resize          | Revisa el trío HuLa (`lib.rs:403/547` + poll 60 fps) + config Overlay                      |
 | Sin caption buttons / Snap Layouts (Win) | Revisa resolve de `platform` + permisos `default.json` + permiso decorum en `windows.json` |
 | Glitches amarillos / RAM en Linux        | El glass sigue en OFF (veto); mantén `WEBKIT_DISABLE_DMABUF_RENDERER=1`                    |
 | Puerto 1420 ocupado                      | Mata el Vite suelto antes de un build dev                                                  |
