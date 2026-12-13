@@ -13,7 +13,7 @@
 edition = "2024"
 rust-version = "1.92"
 name = "tauri-cli"
-version = "2.13.0"
+version = "2.13.1"
 authors = ["Tauri Programme within The Commons Conservancy"]
 build = "build.rs"
 include = [
@@ -181,7 +181,7 @@ version = "0.26"
 features = ["async-client"]
 
 [dependencies.jsonschema]
-version = "0.61"
+version = "0.64"
 default-features = false
 
 [dependencies.local-ip-address]
@@ -204,10 +204,10 @@ version = "2"
 version = "0.10"
 
 [dependencies.notify]
-version = "8"
+version = "9"
 
 [dependencies.notify-debouncer-full]
-version = "0.7"
+version = "0.8"
 
 [dependencies.os_info]
 version = "3"
@@ -267,11 +267,11 @@ version = "1"
 version = "0.7"
 
 [dependencies.tauri-bundler]
-version = "=2.11.0"
+version = "=2.11.1"
 default-features = false
 
 [dependencies.tauri-utils]
-version = "~2.11.0"
+version = "~2.11.1"
 features = [
     "isolation",
     "schema",

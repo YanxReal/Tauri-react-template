@@ -21,7 +21,7 @@
 
 - **Rust**: rustup at `/usr/local/rustup`, cargo at `/usr/local/cargo` (stable, `rustfmt`+`clippy` added). Non-interactive SSH shells do NOT source the profile → prefix every cargo/tauri call with:
   `export CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup PATH=/usr/local/cargo/bin:$PATH`
-- **Node 24 LTS** + **pnpm** + **yarn** + **`@tauri-apps/cli`** (global, latest) + `create-tauri-app` in `/usr/local/bin`.
+- **Node 24 LTS** + **pnpm** + **yarn** + **`@tauri-apps/cli`** (global, latest) + `create-tauri-app` in `/usr/local/bin`. The repo pins Node 26 (`.nvmrc`); Node 24 satisfies `engines >=24`. rustup has no global default: the remote env exports `RUSTUP_TOOLCHAIN=stable`.
 - **WebKitGTK 4.1 / GTK3** dev headers, OpenSSL, libsoup-3, librsvg, libayatana-appindicator, libxdo — the full Tauri v2 Linux dependency set.
 - Host is `aarch64` → builds are `aarch64-unknown-linux-gnu` by default (no `--target` needed).
 

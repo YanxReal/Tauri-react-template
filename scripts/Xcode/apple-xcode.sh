@@ -36,7 +36,7 @@ fi
 
 # App name from branding.json (rust.binary), identifier fallback; NOT hardcoded.
 APP_NAME="$(python3 -c "import json;print(json.load(open('$BRAND'))['rust']['binary'])")"
-TMPL_DIR="$ROOT/src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios"
+TMPL_DIR="$ROOT/src-tauri/vendor/tauri-cli-2.13.1/templates/mobile/ios"
 if [ ! -d "$TMPL_DIR" ]; then
   echo "error: template not found: $TMPL_DIR" >&2
   exit 1

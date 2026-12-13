@@ -34,7 +34,7 @@
 | `make build-windows`                  | `scripts/build-windows.sh --debug` (cargo-xwin; `WINDOWS_BUNDLES`/`WINDOWS_EXTRA` override)                                                                  |
 | `make dev-linux`                      | linux-build skill `--remote --dev` (hot reload on the box)                                                                                                   |
 | `make linux-logs` / `make linux-stop` | follow / kill the remote dev server or app                                                                                                                   |
-| `make install-tauri-cli`              | Builds vendored `src-tauri/vendor/tauri-cli-2.13.0` (stock 2.13.0 + 3 local tweaks: standalone fallback, `_Apple` target) → `~/.cargo/bin/cargo-tauri`       |
+| `make install-tauri-cli`              | Builds vendored `src-tauri/vendor/tauri-cli-2.13.1` (stock 2.13.1 + 3 local tweaks: standalone fallback, `_Apple` target) → `~/.cargo/bin/cargo-tauri`       |
 | `make install-skills`                 | Installs all project agent skills (macOS/Linux; on Windows run `scripts\install-skills.cmd`)                                                                 |
 | `make rebrand`                        | Propagates `branding.json` identity (name, version, identifier, icons) to all desktop consumers; warns to regenerate `gen/` for iOS/Android                  |
 | `make lint` / `make build`            | aliases                                                                                                                                                      |
@@ -78,7 +78,7 @@ make linux-logs / make linux-stop     # follow / kill remote app or dev server
 ```
 
 The script drives `pnpm tauri` (the CLI pinned in `devDependencies` — no `cargo install
-tauri-cli`) and expects the box to provide Rust, Node 24 and the WebKitGTK/GTK dev headers.
+tauri-cli`) and expects the box to provide Rust, Node 24 (repository pin 26; `engines >=24`) and the WebKitGTK/GTK dev headers.
 Sync uses `rsync` when both ends have it and falls back to `tar` otherwise.
 
 ## The Linux box
@@ -128,7 +128,7 @@ Notes: the MSI/WiX bundler only runs on a Windows host (`--bundles nsis` is the 
 - Runs the vendored CLI `ios init` → `src-tauri/gen/apple`.
 - With `--build` also compiles iOS sim + macOS host.
 
-See `docs/en/mobile.md` for configs and the Xcode 26 `cargo-mobile2` patch.
+See `docs/en/mobile.md` for configs and the Xcode 26/27 simulator fix (`cargo-mobile2 0.23.0`).
 
 ## Lint & format (Biome)
 

@@ -61,7 +61,7 @@ Plantilla pública para publicar una **app desktop + móvil con sensación nativ
 - **Semántica HTML5**: landmarks, skip link, nav etiquetada — con tests (`App.test.tsx`).
 - **Backend Tauri v2**: comandos `greet` / `platform_info` / `start_window_resize` / `window_effects_set`, `plugin-opener`, `prevent-default` (`Flags::debug()`).
 - **Efecto cristal**: toggle de translucidez nativa (vibrancy en macOS, Mica en Windows), independiente de las glass cards; forzado a OFF en Linux.
-- **Target Xcode unificado iOS + macOS** (`tauri-react-template_Apple`): configs debug / release, auto-inyección de `DEVELOPMENT_TEAM`, CLI 2.13.0 vendoreada + retoques documentados (`.claude/skills/tauri-cli-rebase/references/mods.md`).
+- **Target Xcode unificado iOS + macOS** (`tauri-react-template_Apple`): configs debug / release, auto-inyección de `DEVELOPMENT_TEAM`, CLI 2.13.1 vendoreada + retoques documentados (`.claude/skills/tauri-cli-rebase/references/mods.md`).
 
 ---
 
@@ -74,11 +74,11 @@ Plantilla pública para publicar una **app desktop + móvil con sensación nativ
 | **Rust**                         | estable 1.92+                           | `rustup` (o `rust` de Homebrew)                              | ✅                       |
 | **targets rustup**               | triples iOS/Android                     | `rustup show` (`rust-toolchain.toml`)                        | ◻️ solo móvil            |
 | **Xcode**                        | 26+                                     | App Store                                                    | ◻️ builds iOS/macOS      |
-| **cargo-tauri (CLI vendoreado)** | 2.13.0                                  | `make install-tauri-cli`                                     | ◻️ gen Xcode/Android     |
+| **cargo-tauri (CLI vendoreado)** | 2.13.1                                  | `make install-tauri-cli`                                     | ◻️ gen Xcode/Android     |
 | **Android SDK**                  | cmdline-tools + emulator + imagen arm64 | Android Studio                                               | ◻️ solo Android          |
 | **cargo-xwin + LLVM**            | latest                                  | `cargo install cargo-xwin --locked`, `brew install llvm lld` | ◻️ cross-compile Windows |
 | **Docker**                       | Desktop 4.x                             | —                                                            | ◻️ solo caja Linux       |
-| **cargo-tauri 2.13.0**           | vendoreado + retoques                   | `make install-tauri-cli`                                     | ◻️ flujos iOS            |
+| **cargo-tauri 2.13.1**           | vendoreado + retoques                   | `make install-tauri-cli`                                     | ◻️ flujos iOS            |
 
 > Nota solo-Windows: el bundler MSI/WiX y la firma del instalador necesitan un host Windows; desde macOS/Linux usa `--bundles nsis`.
 
@@ -165,7 +165,7 @@ La versión en la que estás se guarda en `TEMPLATE_VERSION` en la raíz del rep
 │   ├── src/lib.rs           # comandos + setup por SO
 │   ├── capabilities/        # default.json + windows.json
 │   ├── tauri.conf.json      # base (se fusiona con tauri.{os}.conf.json)
-│   ├── vendor/              # tauri-cli 2.13.0 + templates (ver .claude/skills/tauri-cli-rebase/references/mods.md)
+│   ├── vendor/              # tauri-cli 2.13.1 + templates (ver .claude/skills/tauri-cli-rebase/references/mods.md)
 │   └── Info.plist           # plantilla para macOS + iOS
 ├── scripts/                 # Xcode/, Android/, build-windows.sh, ...
 ├── docs/en + docs/es        # docs espejadas (regla de paridad)
@@ -329,7 +329,7 @@ continuación. Lo ya entregado vive en el changelog.
 
 ### Fase A — Listos para v3 (ahora → Tauri v3 estable)
 
-Tauri v3 está en alpha (`3.0.0-alpha.x`, sept 2026): GTK4/WebKitGTK 6.0 en
+Tauri v3 está en alpha (`3.0.0-alpha.7`, dic 2026): GTK4/WebKitGTK 6.0 en
 Linux, runtimes de webview intercambiables (wry / CEF), MSRV 1.95 + edition
 2024, updater y ACL modernos. Todo esto mantiene la plantilla por delante del
 salto en lugar de perseguirlo:

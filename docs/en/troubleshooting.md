@@ -68,7 +68,7 @@ Requires `rust-toolchain.toml` targets installed (`rustup show`). Without Xcode,
 
 ## `tauri ios dev` EBADARCH / MIInstallerErrorDomain 15
 
-Xcode lists simulators via `devicectl` — `cargo-mobile2` before 0.22.5 installed them with `-sdk iphoneos` → arch mismatch. The vendored CLI 2.13.0 already requires `cargo-mobile2 ^0.23.0` (official Xcode 27 fix).
+Xcode lists simulators via `devicectl` — `cargo-mobile2` before 0.22.5 installed them with `-sdk iphoneos` → arch mismatch. The vendored CLI 2.13.1 already requires `cargo-mobile2 ^0.23.0` (official Xcode 27 fix).
 
 ```bash
 make install-tauri-cli

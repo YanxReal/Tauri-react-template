@@ -292,6 +292,12 @@ Windows vuelve a ser frameless (`tauri.windows.conf.json:12` → `decorations: f
 - **Enlaces rotos de scripts corregidos**: `scripts/README{,.es}.md` enlazaban `../../docs` y `../../.claude`, un nivel por encima de la raíz; ahora `../…`.
 - Sin cambios de runtime/comportamiento en la app. Verificado: `make ci-frontend`/`ci-rust`, 130 tests del vendor, target checks iOS + Windows, regen Xcode con el pin del phase, build + launch en la caja Linux, smoke del bundle macOS.
 
+### Plantilla v0.2.3 — Tauri 2.13.1
+
+- **Familia Tauri 2.13.1**: CLI npm `@tauri-apps/cli` `^2.13.1`; Rust `tauri` 2.13.1, `tauri-build`/`tauri-plugin`/`tauri-codegen`/`tauri-macros` 2.8.1, `tauri-utils` 2.11.1, `tauri-runtime` 2.13.1 y `tauri-runtime-wry` 2.14.0. CLI vendoreado rebaseado al stock 2.13.1 con MOD-1..MOD-5 re-aplicados; **131 tests del vendor** (incluye el test de ICNS reproducible). Absorbido de upstream: `icon.icns` determinista (orden de iteración `BTreeMap`), `${FORCE_COLOR}` eliminado del phase Xcode generado (flag oculto para proyectos antiguos) y los fixes de bundler/tray. El lock del vendor se queda stock.
+- **Auditoría de docs/skills**: versiones, rutas, contadores de tests y referencias al vendor actualizados; el roadmap v3 ahora refleja `3.0.0-alpha.7` (dic 2026; MSRV 1.95 + edition 2024 verificados en el crate); datos de la caja Linux contrastados con la caja real (Ubuntu 26.04, Cinnamon/X11, Node 24 mientras el repo fija 26); paridad EN/ES mantenida.
+- `TEMPLATE_VERSION` → `v0.2.3`. Verificado: `make ci-frontend`/`ci-rust`, 131 tests del vendor, target checks iOS/Windows/Android, regen Xcode (phase con RUSTUP_TOOLCHAIN, iconos deterministas), build + launch en la caja Linux, smoke del bundle macOS.
+
 ## Lecciones para futuros cambios
 
 - Si ves `// HuLa fix`, esa línea sobrevivió a múltiples bugs de plataforma. Lee el commit antes de tocarla.
@@ -299,6 +305,6 @@ Windows vuelve a ser frameless (`tauri.windows.conf.json:12` → `decorations: f
 - Traffic lights: nunca elimines uno de los tres mecanismos — cada uno cubre un timing distinto (general, macOS 26, live-drag). Fullscreen es territorio de AppKit: nunca muevas los botones mientras `.fullScreen` esté activo (guard en `lib.rs:427`).
 - Las dependencias pueden traer su propio `rust-toolchain.toml` (`urlpattern` fija 1.87.0): fuerza siempre `RUSTUP_TOOLCHAIN=stable` en este repo; nunca confíes en el toolchain file de un crate.
 - Titlebar de Linux: la ventana es frameless + opaca (`decorations: false`, `transparent: false`), esquinas cuadradas del sistema por diseño — el arco CSD (`GtkHeaderBar` enganchada, clase `tauri-app`, input shape) se eliminó deliberadamente el 27-09-2026. La app sigue dibujando su titlebar (`header.tsx` + `WindowControls`) y el borde interior de 8px sigue lanzando `begin_resize_drag` (`start_window_resize`). Nunca re-añadas radio CSS ni un provider GTK para redondear las esquinas.
-- `src-tauri/gen/` siempre es desechable — la fuente real de Xcode es `vendor/tauri-cli-*/templates/mobile/ios/` (ahora rebase del 2.13.0 stock + retoques; el `[patch]` de mobile2 sobra desde que 0.22.5 trajo el fix de Xcode 27).
+- `src-tauri/gen/` siempre es desechable — la fuente real de Xcode es `vendor/tauri-cli-*/templates/mobile/ios/` (ahora rebase del 2.13.1 stock + retoques; el `[patch]` de mobile2 sobra desde que 0.22.5 trajo el fix de Xcode 27).
 
 Siguiente: [Contribuir →](./contributing.md) · [Sensación nativa →](./native-feel.md)

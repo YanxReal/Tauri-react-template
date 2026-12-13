@@ -49,7 +49,7 @@ Supporting build inputs (not scripts, but part of the system):
 
 The source of truth for the Xcode project is the template:
 
-    src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios/
+    src-tauri/vendor/tauri-cli-2.13.1/templates/mobile/ios/
 
 `src-tauri/gen/apple` regenerates **entirely** from it (gitignored, does NOT persist):
 
@@ -157,7 +157,7 @@ Without a team configured the grep must return nothing (manual pick).
 ## 🧰 CLI
 
 The `cargo-tauri` for iOS flows is built from the vendored
-`tauri-cli 2.13.0` (stock + 3 local tweaks: standalone fallback, `_Apple`
+`tauri-cli 2.13.1` (stock + 3 local tweaks: standalone fallback, `_Apple`
 target — see `.claude/skills/tauri-cli-rebase/references/mods.md`):
 
 ```bash
@@ -168,8 +168,8 @@ cargo tauri ios dev "iPhone 18 Pro"
 For one-off stock operations (no local tweaks needed):
 
 ```bash
-pnpm dlx @tauri-apps/cli@2.13.0 ios build --target aarch64-sim --debug
-pnpm dlx @tauri-apps/cli@2.13.0 android build --debug --target aarch64
+pnpm dlx @tauri-apps/cli@2.13.1 ios build --target aarch64-sim --debug
+pnpm dlx @tauri-apps/cli@2.13.1 android build --debug --target aarch64
 ```
 
 ### Hot reload (full IPC) — `tauri ios dev`

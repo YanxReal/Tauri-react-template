@@ -29,7 +29,7 @@ case "$MODE" in
     ;;
   parent)
     HOST=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo)
-    exec pnpm dlx @tauri-apps/cli@2.13.0 ios dev --open ${HOST:+--host $HOST}
+    exec pnpm dlx @tauri-apps/cli@2.13.1 ios dev --open ${HOST:+--host $HOST}
     ;;
   -h|--help)
     echo "Usage: ./xcode-dev.command [server|parent]   (default: server)"

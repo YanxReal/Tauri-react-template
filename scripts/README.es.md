@@ -49,7 +49,7 @@ Inputs de build de apoyo (no son scripts, pero parte del sistema):
 
 La fuente de verdad del proyecto Xcode es el template:
 
-    src-tauri/vendor/tauri-cli-2.13.0/templates/mobile/ios/
+    src-tauri/vendor/tauri-cli-2.13.1/templates/mobile/ios/
 
 `src-tauri/gen/apple` se regenera **completo** desde ahí (gitignored, NO persiste):
 
@@ -158,7 +158,7 @@ Sin team configurado el grep no debe devolver nada (elección manual).
 
 ## 🧰 CLI
 
-El `cargo-tauri` para flujos iOS se compila del `tauri-cli 2.13.0`
+El `cargo-tauri` para flujos iOS se compila del `tauri-cli 2.13.1`
 vendoreado (stock + 3 retoques locales: fallback standalone, target `_Apple`
 — ver `.claude/skills/tauri-cli-rebase/references/mods.md`):
 
@@ -170,8 +170,8 @@ cargo tauri ios dev "iPhone 18 Pro"
 Para operaciones stock puntuales (sin retoques locales):
 
 ```bash
-pnpm dlx @tauri-apps/cli@2.13.0 ios build --target aarch64-sim --debug
-pnpm dlx @tauri-apps/cli@2.13.0 android build --debug --target aarch64
+pnpm dlx @tauri-apps/cli@2.13.1 ios build --target aarch64-sim --debug
+pnpm dlx @tauri-apps/cli@2.13.1 android build --debug --target aarch64
 ```
 
 ### Hot reload (IPC completo) — `tauri ios dev`

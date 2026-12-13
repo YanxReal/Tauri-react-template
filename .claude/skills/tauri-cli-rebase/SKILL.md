@@ -121,7 +121,7 @@ must create `*_Apple`.
 3. Replace `_iOS` → `_Apple` in those lookup/replace sites (watch for the
    `{}_iOS` positional format).
 4. Verify afterwards: `grep -n _iOS src/mobile/ios/` prints NOTHING in lookup code
-   (`grep` exit code 1; 2.13.0 keeps two `app_iOS` strings in `build.rs`
+   (`grep` exit code 1; 2.13.1 keeps two `app_iOS` strings in `build.rs`
    test data — fixtures, not lookups) — that is the success check from
    `references/mods.md`.
 
@@ -167,8 +167,14 @@ cargo check --manifest-path src-tauri/Cargo.toml
 cargo test --manifest-path src-tauri/Cargo.toml
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-grep -n _iOS src-tauri/vendor/tauri-cli-$NEW/src/mobile/ios/   # MUST print nothing outside test data (2.13.0: only the build.rs fixture)
+grep -n _iOS src-tauri/vendor/tauri-cli-$NEW/src/mobile/ios/   # MUST print nothing outside test data (2.13.1: only the build.rs fixture)
 ```
+
+Vendor unit tests: **131** in 2.13.1 (130 in 2.13.0; the extra one is the
+reproducible-ICNS regression). 2.13.1 upstream changes already absorbed:
+deterministic `icon.icns` (`BTreeMap` ordering), `${FORCE_COLOR}` removed from
+`templates/mobile/ios/project.yml` (hidden compatibility flag in
+`xcode_script.rs`), bundler/tray fixes. MOD-1/2/3 sites are unchanged.
 
 `cargo check/test/fmt/clippy` here compile the **host** app; the vendored CLI
 built through `make install-tauri-cli` is what exercises the tweaks' code.

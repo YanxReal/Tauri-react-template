@@ -34,7 +34,7 @@
 | `make build-windows`                  | `scripts/build-windows.sh --debug` (cargo-xwin; `WINDOWS_BUNDLES`/`WINDOWS_EXTRA` lo cambian)                                                                                     |
 | `make dev-linux`                      | skill linux-build `--remote --dev` (hot reload en la caja)                                                                                                                        |
 | `make linux-logs` / `make linux-stop` | sigue / mata el dev server o la app en remoto                                                                                                                                     |
-| `make install-tauri-cli`              | Compila `src-tauri/vendor/tauri-cli-2.13.0` (2.13.0 stock + 3 retoques: fallback standalone, target `_Apple`) → `~/.cargo/bin/cargo-tauri`                                        |
+| `make install-tauri-cli`              | Compila `src-tauri/vendor/tauri-cli-2.13.1` (2.13.1 stock + 3 retoques: fallback standalone, target `_Apple`) → `~/.cargo/bin/cargo-tauri`                                        |
 | `make install-skills`                 | Instala todas las agent skills del proyecto (macOS/Linux; en Windows corre `scripts\install-skills.cmd`)                                                                          |
 | `make rebrand`                        | Propaga la identidad de `branding.json` (nombre, versión, identifier, iconos) a todos los consumidores de escritorio; avisa de regenerar `gen/` para iOS/Android                  |
 | `make lint` / `make build`            | alias                                                                                                                                                                             |
@@ -77,7 +77,7 @@ make linux-logs / make linux-stop     # sigue / mata la app o el dev server remo
 ```
 
 El script usa `pnpm tauri` (la CLI fijada en `devDependencies` — no hay paso `cargo install
-tauri-cli`) y espera que la caja tenga Rust, Node 24 y las cabeceras de desarrollo de
+tauri-cli`) y espera que la caja tenga Rust, Node 24 (el repo fija 26; `engines >=24`) y las cabeceras de desarrollo de
 WebKitGTK/GTK. El sync usa `rsync` si ambos extremos lo tienen y cae a `tar` si no.
 
 ## La caja Linux
@@ -127,7 +127,7 @@ Notas: el bundler MSI/WiX solo corre en un host Windows (`--bundles nsis` es el 
 - Corre el vendored CLI `ios init` → `src-tauri/gen/apple`.
 - Con `--build` también compila iOS sim + macOS host.
 
-Ver `docs/es/mobile.md` para configs y el parche `cargo-mobile2` de Xcode 26.
+Ver `docs/es/mobile.md` para configs y el fix de simuladores de Xcode 26/27 (`cargo-mobile2 0.23.0`).
 
 ## Lint y format (Biome)
 

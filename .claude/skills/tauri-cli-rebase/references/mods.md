@@ -2,21 +2,28 @@
 
 > Durable spec for this skill's base directory — root `MODS.md` was removed in
 > favour of this file (no duplication). Base: stock `tauri-cli` from crates.io
-> (immutable). See `SKILL.md` for the full rebase procedure.
+> (immutable); current base **2.13.1**. See `SKILL.md` for the full rebase
+> procedure.
+>
+> 2.13.1 absorbed the ICNS reproducibility fix (`BTreeMap` ordering in
+> `src/icon.rs`), the `${FORCE_COLOR}` removal from
+> `templates/mobile/ios/project.yml` (the flag stays hidden in
+> `xcode_script.rs`) and the bundler/tray fixes. MOD-1/2/3 sites are unchanged
+> from 2.13.0.
 
 ## Why a full vendor copy
 
 `make install-tauri-cli` must build offline from repo contents only, and the
 sources stay readable/grep-able in place. Dropped already: the
-`[patch.crates-io] cargo-mobile2` section + copy — 2.13.0 requires
+`[patch.crates-io] cargo-mobile2` section + copy — 2.13.1 requires
 `cargo-mobile2 ^0.23.0` (has the Xcode 27 fix upstream, since 0.22.5).
 
 **The vendor lockfile stays stock — do not `cargo update` it.** A full update
-(309 crates) breaks the CLI build: `minisign` changed the
-`generate_encrypted_keypair` signature in a minor bump and the upstream
-2.13.0 code no longer compiles against it (E0061 in
-`helpers::updater_signature`, verified 2026-12-12). The lock refreshes only
-via the next rebase onto a newer stock crate.
+(309 crates) breaks the CLI build: `minisign` 0.10.1 changed the
+`generate_encrypted_keypair` signature and the 2.13.x code no longer compiles
+against it (E0061 in `helpers::updater_signature`, reproduced on the 2.13.0
+tree on 2026-12-12; the 2.13.1 stock lock still pins 0.10.0). The lock
+refreshes only via the next rebase onto a newer stock crate.
 
 ## MOD-1 — `fallback_options()` for standalone IDE builds
 
@@ -37,7 +44,7 @@ This is what makes the `debug`/`release` Xcode configs work standalone.
 (restructured around `OptionsServerInfo { addr, token }`). Re-read the current
 fn and re-apply the three `let Ok(...) else return fallback` + final
 `unwrap_or_else(fallback_options)` touch points. The now-unused `not_running`
-closure must go (else a warning). In 2.13.0 `fetch_options` is unchanged
+closure must go (else a warning). In 2.13.1 `fetch_options` is unchanged
 upstream (only `TargetDevice` gained a `target` field), so the same three
 touch points apply at the new anchors.
 
@@ -51,12 +58,12 @@ both lookups use `_Apple` and `project.rs` creates `*_Apple`.
 
 **Porting notes:** trivial string change, but verify upstream didn't add more
 `_iOS` lookups; `grep -n _iOS src/mobile/ios/` must print NOTHING after in lookup code —
-except 2.13.0's `parse_bundle_entitlements` test data in `build.rs:839,842`
+except 2.13.1's `parse_bundle_entitlements` test data in `build.rs:839,842`
 (`"target": "app_iOS"`), which is a test fixture, not a lookup site.
 
 ## MOD-3 — simplified `{{app.name}}` path replacement
 
-**Where:** `src/mobile/ios/project.rs:144` (ours; the stock site is unchanged in 2.13.0).
+**Where:** `src/mobile/ios/project.rs:144` (ours; the stock site is unchanged in 2.13.1).
 
 Stock walks path components and replaces only the FIRST containing
 `{{app.name}}`. Ours replaces on the whole path string (covers nested template
@@ -187,7 +194,7 @@ from sources entirely.
    `install-tauri-cli`, `scripts/README.md`.
 5. `pnpm install`, `make install-tauri-cli`, verify `cargo-tauri --version` +
    `cargo-mobile2` in the vendor `Cargo.lock`.
-   5b. Vendor tests must be green: `cargo test --lib` in the vendor tree (130 tests in 2.13.0; was 119 in 2.12.0). The `helpers::pbxproj` tests need the upstream fixtures that
+   5b. Vendor tests must be green: `cargo test --lib` in the vendor tree (131 tests in 2.13.1; was 119 in 2.12.0). The `helpers::pbxproj` tests need the upstream fixtures that
    crates.io omits — `tests/fixtures/pbxproj/project.pbxproj` +
    `snapshots/tauri_cli__helpers__pbxproj__tests__*.snap` (fetch from the
    `tauri-cli-v<ver>` git tag). Keep them when re-vendoring, and re-align the

@@ -11,10 +11,10 @@
 | **Rust**                       | stable 1.92+                           | `rustup` (or Homebrew `rust`)                                | desktop / mobile builds |
 | **rustup targets**             | iOS + Android                          | `rustup show` (reads `rust-toolchain.toml`)                  | mobile only             |
 | **Xcode**                      | 26+                                    | App Store                                                    | iOS / macOS             |
-| **cargo-tauri (vendored CLI)** | 2.13.0                                 | `make install-tauri-cli`                                     | ◻️ Xcode/Android gen    |
+| **cargo-tauri (vendored CLI)** | 2.13.1                                 | `make install-tauri-cli`                                     | ◻️ Xcode/Android gen    |
 | **Android SDK**                | cmdline-tools + emulator + arm64 image | Android Studio                                               | Android only            |
 | **Docker**                     | Desktop 4.x                            | —                                                            | Linux box only          |
-| **cargo-tauri 2.13.0**         | vendored + tweaks                      | `make install-tauri-cli`                                     | iOS flows               |
+| **cargo-tauri 2.13.1**         | vendored + tweaks                      | `make install-tauri-cli`                                     | iOS flows               |
 
 `package.json:engines` enforces Node + pnpm.
 

@@ -61,7 +61,7 @@ A public template for shipping a **native-feel desktop + mobile app** from a sin
 - **HTML5 semantics**: landmarks, skip link, labelled nav — tested (`App.test.tsx`).
 - **Tauri v2 backend**: `greet` / `platform_info` / `start_window_resize` / `window_effects_set` commands, `plugin-opener`, `prevent-default` (`Flags::debug()`).
 - **Crystal effect**: native translucency toggle (macOS vibrancy, Windows Mica), independent from glass cards; forced OFF on Linux.
-- **Unified iOS + macOS Xcode target** (`tauri-react-template_Apple`): debug / release configs, `DEVELOPMENT_TEAM` auto-injection, vendored CLI 2.13.0 + documented local tweaks (`.claude/skills/tauri-cli-rebase/references/mods.md`).
+- **Unified iOS + macOS Xcode target** (`tauri-react-template_Apple`): debug / release configs, `DEVELOPMENT_TEAM` auto-injection, vendored CLI 2.13.1 + documented local tweaks (`.claude/skills/tauri-cli-rebase/references/mods.md`).
 
 ---
 
@@ -74,11 +74,11 @@ A public template for shipping a **native-feel desktop + mobile app** from a sin
 | **Rust**                       | stable 1.92+                           | `rustup` (or Homebrew `rust`)                                | ✅                       |
 | **rustup targets**             | iOS/Android triples                    | `rustup show` (`rust-toolchain.toml`)                        | ◻️ mobile only           |
 | **Xcode**                      | 26+                                    | App Store                                                    | ◻️ iOS/macOS builds      |
-| **cargo-tauri (vendored CLI)** | 2.13.0                                 | `make install-tauri-cli`                                     | ◻️ Xcode/Android gen     |
+| **cargo-tauri (vendored CLI)** | 2.13.1                                 | `make install-tauri-cli`                                     | ◻️ Xcode/Android gen     |
 | **Android SDK**                | cmdline-tools + emulator + arm64 image | Android Studio                                               | ◻️ Android only          |
 | **cargo-xwin + LLVM**          | latest                                 | `cargo install cargo-xwin --locked`, `brew install llvm lld` | ◻️ Windows cross-compile |
 | **Docker**                     | Desktop 4.x                            | —                                                            | ◻️ Linux box only        |
-| **cargo-tauri 2.13.0**         | vendored + tweaks                      | `make install-tauri-cli`                                     | ◻️ iOS flows             |
+| **cargo-tauri 2.13.1**         | vendored + tweaks                      | `make install-tauri-cli`                                     | ◻️ iOS flows             |
 
 > Windows-only note: the MSI/WiX bundler and installer signing need a Windows host; from macOS/Linux use `--bundles nsis`.
 
@@ -165,7 +165,7 @@ The version you are on is tracked in `TEMPLATE_VERSION` at the repo root. The sk
 │   ├── src/lib.rs           # commands + per-OS setup
 │   ├── capabilities/        # default.json + windows.json
 │   ├── tauri.conf.json      # base (merged with tauri.{os}.conf.json)
-│   ├── vendor/              # tauri-cli 2.13.0 + templates (see .claude/skills/tauri-cli-rebase/references/mods.md)
+│   ├── vendor/              # tauri-cli 2.13.1 + templates (see .claude/skills/tauri-cli-rebase/references/mods.md)
 │   └── Info.plist           # template for macOS + iOS
 ├── scripts/                 # Xcode/, Android/, build-windows.sh, ...
 ├── docs/en + docs/es        # mirrored docs (parity rule)
@@ -329,7 +329,7 @@ will offer next. What is already shipped lives in the changelog.
 
 ### Phase A — Ready for v3 (now → Tauri v3 stable)
 
-Tauri v3 is in alpha (`3.0.0-alpha.x`, Sept 2026): GTK4/WebKitGTK 6.0 on
+Tauri v3 is in alpha (`3.0.0-alpha.7`, Dec 2026): GTK4/WebKitGTK 6.0 on
 Linux, swappable webview runtimes (wry / CEF), MSRV 1.95 + edition 2024,
 modern updater and ACL. Everything below keeps the template ahead of the jump
 instead of catching up:

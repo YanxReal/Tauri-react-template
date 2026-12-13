@@ -11,10 +11,10 @@
 | **Rust**                         | estable 1.92+                           | `rustup` (o `rust` de Homebrew)                              | builds desktop / móvil |
 | **targets rustup**               | iOS + Android                           | `rustup show` (lee `rust-toolchain.toml`)                    | solo móvil             |
 | **Xcode**                        | 26+                                     | App Store                                                    | iOS / macOS            |
-| **cargo-tauri (CLI vendoreado)** | 2.13.0                                  | `make install-tauri-cli`                                     | ◻️ gen Xcode/Android   |
+| **cargo-tauri (CLI vendoreado)** | 2.13.1                                  | `make install-tauri-cli`                                     | ◻️ gen Xcode/Android   |
 | **Android SDK**                  | cmdline-tools + emulator + imagen arm64 | Android Studio                                               | solo Android           |
 | **Docker**                       | Desktop 4.x                             | —                                                            | solo caja Linux        |
-| **cargo-tauri 2.13.0**           | vendoreado + retoques                   | `make install-tauri-cli`                                     | flujos iOS             |
+| **cargo-tauri 2.13.1**           | vendoreado + retoques                   | `make install-tauri-cli`                                     | flujos iOS             |
 
 `package.json:engines` fija Node + pnpm.
 

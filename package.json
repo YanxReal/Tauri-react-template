@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@tauri-apps/cli": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "turbo": "^2.11.14",
