@@ -1,6 +1,6 @@
 # Changelog
 
-> Evolución completa de esta plantilla — 52 commits desde `455897d` (inicial) hasta HEAD. La tabla de hitos de `AGENTS.md` §1 cubre los 20 primeros; el resto es el arco del marco de ventana Windows/Linux documentado abajo. Cada entrada explica **el motivo detrás del código no obvio**. Léelo antes de eliminar cualquier línea marcada `// HuLa fix`.
+> Evolución completa de esta plantilla — el historial completo de commits desde `455897d` (inicial) hasta HEAD. La tabla de hitos de `AGENTS.md` §1 cubre los 20 primeros; el resto es el arco del marco de ventana Windows/Linux documentado abajo. Cada entrada explica **el motivo detrás del código no obvio**. Léelo antes de eliminar cualquier línea marcada `// HuLa fix`.
 
 ## 2026-08-30 — Base
 
@@ -285,11 +285,19 @@ Windows vuelve a ser frameless (`tauri.windows.conf.json:12` → `decorations: f
 
 - **Los traffic lights se dejan a AppKit en fullscreen nativo**: `adjust_macos_traffic_lights` (`lib.rs:427`) y `needs_traffic_lights_update` (`lib.rs:522`) retornan antes mientras `styleMask` contiene `.fullScreen`. AppKit manda sobre los dots en la overlay auto-ocultable de la barra de menús y restaura los frames stock al salir; los targets de la banda de 52px los empujaban por debajo de la barra en fullscreen. El poll de 60 fps re-aplica los targets de ventana normal en el primer tick tras salir. Docs EN/ES + AGENTS §4 actualizados; `TEMPLATE_VERSION` → `v0.2.1`.
 
+### Plantilla v0.2.2 — endurecimiento de toolchain/CI
+
+- **`RUSTUP_TOOLCHAIN=stable` en todo cargo bajo rustup**: `urlpattern` (transitivo vía `tauri-utils`) trae su propio `rust-toolchain.toml` que fija 1.87.0; rustup lo obedece por crate y mezcla compiladores (`E0514`), así que `make ci-rust` (y el workflow semanal) fallaba en `cargo test`. Exportado en el Makefile, los scripts de Xcode/Android/Windows, el env remoto de Linux, el workflow de CI y el phase de build de Xcode (extensión de MOD-5); documentado en `testing.md` EN/ES + AGENTS §5.
+- **Checks por target en hosts con Homebrew**: `testing.md` ahora muestra `RUSTC="$(rustup which rustc)"` (el cargo de Homebrew no trae la std cruzada — la misma guarda que ya aplican Makefile/scripts).
+- **Enlaces rotos de scripts corregidos**: `scripts/README{,.es}.md` enlazaban `../../docs` y `../../.claude`, un nivel por encima de la raíz; ahora `../…`.
+- Sin cambios de runtime/comportamiento en la app. Verificado: `make ci-frontend`/`ci-rust`, 130 tests del vendor, target checks iOS + Windows, regen Xcode con el pin del phase, build + launch en la caja Linux, smoke del bundle macOS.
+
 ## Lecciones para futuros cambios
 
 - Si ves `// HuLa fix`, esa línea sobrevivió a múltiples bugs de plataforma. Lee el commit antes de tocarla.
 - `backdrop-blur` en Linux está vetado por motivo — cualquier re-activación debe manejar DMABUF + NVIDIA + Wayland y mantener RAM plana al redimensionar.
 - Traffic lights: nunca elimines uno de los tres mecanismos — cada uno cubre un timing distinto (general, macOS 26, live-drag). Fullscreen es territorio de AppKit: nunca muevas los botones mientras `.fullScreen` esté activo (guard en `lib.rs:427`).
+- Las dependencias pueden traer su propio `rust-toolchain.toml` (`urlpattern` fija 1.87.0): fuerza siempre `RUSTUP_TOOLCHAIN=stable` en este repo; nunca confíes en el toolchain file de un crate.
 - Titlebar de Linux: la ventana es frameless + opaca (`decorations: false`, `transparent: false`), esquinas cuadradas del sistema por diseño — el arco CSD (`GtkHeaderBar` enganchada, clase `tauri-app`, input shape) se eliminó deliberadamente el 27-09-2026. La app sigue dibujando su titlebar (`header.tsx` + `WindowControls`) y el borde interior de 8px sigue lanzando `begin_resize_drag` (`start_window_resize`). Nunca re-añadas radio CSS ni un provider GTK para redondear las esquinas.
 - `src-tauri/gen/` siempre es desechable — la fuente real de Xcode es `vendor/tauri-cli-*/templates/mobile/ios/` (ahora rebase del 2.13.0 stock + retoques; el `[patch]` de mobile2 sobra desde que 0.22.5 trajo el fix de Xcode 27).
 

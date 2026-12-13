@@ -149,6 +149,10 @@ Earned through painful commits (§1). Removing any row reintroduces its platform
   # (see docs/en/testing.md), then scroll/click/no-zoom in a REAL bundle per OS.
   ```
 
+  `cargo test` under rustup needs `RUSTUP_TOOLCHAIN=stable`: a transitive
+  `urlpattern` (via `tauri-utils`) ships its own `rust-toolchain.toml` pinning
+  1.87.0. `make ci-rust` exports it.
+
   Red gate = fix before done. No batching completions.
 
 ---

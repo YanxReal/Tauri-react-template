@@ -13,9 +13,9 @@ ficheros de aquí los implementan.
 - [CLI](#-cli)
 - [Hot reload (IPC completo)](#-hot-reload-ipc-completo--tauri-ios-dev)
 
-Relacionado: [`docs/es/scripts.md`](../../docs/es/scripts.md) (referencia de flags),
-[`docs/es/mobile.md`](../../docs/es/mobile.md) (flujos iOS/Android),
-[`references/mods.md`](../../.claude/skills/tauri-cli-rebase/references/mods.md) (modificaciones del CLI vendoreado).
+Relacionado: [`docs/es/scripts.md`](../docs/es/scripts.md) (referencia de flags),
+[`docs/es/mobile.md`](../docs/es/mobile.md) (flujos iOS/Android),
+[`references/mods.md`](../.claude/skills/tauri-cli-rebase/references/mods.md) (modificaciones del CLI vendoreado).
 
 ## 📋 Inventario
 

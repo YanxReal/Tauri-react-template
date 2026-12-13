@@ -50,6 +50,9 @@ for r in "${RUSTUP_BINS[@]}"; do
     break
   fi
 done
+# `urlpattern` (transitive via tauri-utils) ships its own rust-toolchain.toml
+# pinning 1.87.0; keep the repo's stable for every cargo invocation.
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
 
 # Ensure cargo-xwin (the cargo runner) and any rustup-installed binaries are
 # visible even if their dir isn't on the user's interactive PATH.

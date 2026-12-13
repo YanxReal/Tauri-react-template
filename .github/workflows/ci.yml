@@ -29,6 +29,10 @@ jobs:
 
   rust:
     runs-on: ubuntu-latest
+    env:
+      # A transitive crate ships its own rust-toolchain.toml (1.87.0);
+      # keep the repo's stable so the test build uses one compiler.
+      RUSTUP_TOOLCHAIN: stable
     steps:
       - uses: actions/checkout@v7
       - name: Tauri Linux system dependencies

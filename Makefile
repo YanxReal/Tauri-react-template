@@ -30,6 +30,10 @@ RUSTUP_BIN := $(if $(wildcard $(HOME)/.cargo/bin/cargo),$(HOME)/.cargo/bin,$(if 
 ifneq ($(strip $(RUSTUP_BIN)),)
 export PATH := $(RUSTUP_BIN):$(PATH)
 endif
+# `urlpattern` (transitive via tauri-utils) ships its own rust-toolchain.toml
+# pinning 1.87.0; rustup would honour it per-crate and mix compilers. Force
+# the repo's stable for every recipe (an explicit env value still wins).
+export RUSTUP_TOOLCHAIN ?= stable
 
 # Stable macOS signing identity (optional, avoids Keychain prompts)
 MACOS_SIGNING_IDENTITY := $(shell cat src-tauri/keys/macos-signing-identity.txt 2>/dev/null)

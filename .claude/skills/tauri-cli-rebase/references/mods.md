@@ -114,6 +114,12 @@ the old lowercase hardcode only worked on case-insensitive APFS. The linked
 name is the CLI constant `libapp.a` (`LIB_OUTPUT_FILE_NAME`, `mobile/ios/mod.rs`),
 never the crate's.
 
+**Also ours (same phase):** `export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"`.
+A transitive crate (`urlpattern`, via `tauri-utils`) ships its own
+`rust-toolchain.toml` pinning 1.87.0; rustup honours it per-crate and mixes
+compilers (`E0514`). The same export lives in the Makefile, the Xcode/Android/
+Windows scripts and the Linux remote env.
+
 **Porting notes:** the phase is embedded in the CLI binary (`include_dir!`) —
 after editing the template, REBUILD it (`make install-tauri-cli`), clear
 DerivedData, then re-init (`scripts/Xcode/apple-xcode.sh`). If upstream carries

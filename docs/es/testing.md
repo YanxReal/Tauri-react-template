@@ -20,6 +20,11 @@ pnpm test                       # turbo (todos los workspaces)
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
+`urlpattern` (transitivo vía `tauri-utils`) trae su propio `rust-toolchain.toml`
+que fija 1.87.0; rustup lo obedece por crate y mezcla compiladores. Exporta
+`RUSTUP_TOOLCHAIN=stable` (el Makefile lo hace para `make ci-rust`) cuando
+`cargo` sea el shim de rustup.
+
 Un CI semanal programado (`.github/workflows/ci.yml`, lunes 18:00 UTC + dispatch manual) corre en la **rama por defecto (`main`)** — ejecuta los gates JS+Rust vía `make ci-frontend`/`make ci-rust` en ubuntu-latest (solo targets desktop; móvil y bundles nativos quedan fuera del CI). Córrelos también tú — en este host Y en la caja Linux (`make build-linux` — la skill `linux-build` sincroniza, compila y verifica con el env de rustup de la caja). La lógica Linux-only se mantiene testeable como funciones puras: `ResizeEdge::from_str` (`lib.rs`) parsea los 8 nombres de borde GDK sin llamadas GTK, así corre en todas partes; el cuerpo `cfg(linux)` que lo mapea a `gtk::gdk::WindowEdge` solo compila en la caja.
 
 ## Gates estáticos (todos, en orden)
@@ -40,9 +45,11 @@ Los cuerpos `cfg(linux)`/`cfg(android)`/`cfg(windows)` nunca compilan en el
 host. Cuando cambie Rust, añade los checks baratos por target (sin enlazar):
 
 ```bash
-cargo check --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios
+# El `cargo` de Homebrew no trae la std cruzada: apunta al rustc de rustup.
+RUSTC="$(rustup which rustc)" \
+  cargo check --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios
 # windows-msvc necesita llvm-rc en PATH (tauri-winres compila el .rc):
-PATH="/opt/homebrew/opt/llvm/bin:$PATH" \
+RUSTC="$(rustup which rustc)" PATH="/opt/homebrew/opt/llvm/bin:$PATH" \
   cargo check --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
 ```
 

@@ -20,6 +20,11 @@ pnpm test                       # turbo (all workspaces)
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
+`urlpattern` (transitive via `tauri-utils`) ships a `rust-toolchain.toml`
+pinning 1.87.0; rustup honours it per-crate and mixes compilers. Export
+`RUSTUP_TOOLCHAIN=stable` (the Makefile does it for `make ci-rust`) when
+`cargo` is a rustup shim.
+
 A weekly scheduled CI (`.github/workflows/ci.yml`, Monday 18:00 UTC + manual dispatch) runs on the **default branch (`main`)** — it executes the JS+Rust gates via `make ci-frontend`/`make ci-rust` on ubuntu-latest (desktop-only targets; mobile/native bundles stay out of CI). Run them yourself too — on this host AND in the Linux box (`make build-linux` — the `linux-build` skill syncs, builds and verifies with the box's rustup env). Linux-only logic stays testable as pure functions: `ResizeEdge::from_str` (`lib.rs`) parses the 8 GDK edge names with zero GTK calls, so it runs everywhere; the `cfg(linux)` body that maps it to `gtk::gdk::WindowEdge` only compiles in the box.
 
 ## Static gates (run all, in order)
@@ -40,9 +45,11 @@ Run them yourself before every push (the weekly CI is a safety net, not a gate-b
 When Rust changes, add the cheap target checks (no linking):
 
 ```bash
-cargo check --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios
+# Homebrew `cargo` lacks the cross std: point it at rustup's rustc.
+RUSTC="$(rustup which rustc)" \
+  cargo check --manifest-path src-tauri/Cargo.toml --target aarch64-apple-ios
 # windows-msvc needs llvm-rc on PATH (tauri-winres compiles the .rc):
-PATH="/opt/homebrew/opt/llvm/bin:$PATH" \
+RUSTC="$(rustup which rustc)" PATH="/opt/homebrew/opt/llvm/bin:$PATH" \
   cargo check --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
 ```
 

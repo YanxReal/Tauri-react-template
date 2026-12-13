@@ -176,6 +176,9 @@ targets:
           else
             export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
           fi
+          # `urlpattern` (transitive via tauri-utils) ships its own
+          # rust-toolchain.toml pinning 1.87.0; keep the repo's stable.
+          export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
 
           if [ "$PLATFORM_NAME" = "macosx" ]; then
             if [ "$CONFIGURATION" = "release" ]; then

@@ -151,7 +151,7 @@ fi
 # Box toolchain lives outside PATH for non-interactive SSH (rustup shim at
 # /usr/local/cargo/bin, node/pnpm at /usr/local/bin), so every remote cargo
 # invocation needs this prefix. Verified against Ubuntu-arm-docker 2026-09.
-REMOTE_ENV='export CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup PATH=/usr/local/cargo/bin:$PATH'
+REMOTE_ENV='export CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup RUSTUP_TOOLCHAIN=stable PATH=/usr/local/cargo/bin:$PATH'
 remote_ssh() { ssh -o StrictHostKeyChecking=accept-new "$REMOTE_HOST" "$@"; }
 # Detached variant: `-f` forks after auth, so the caller never blocks waiting
 # for the remote channel to close while a background process holds it.

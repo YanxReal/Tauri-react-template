@@ -68,6 +68,9 @@ if [ -x "$HOME/.cargo/bin/cargo" ]; then
 elif [ -x "/opt/homebrew/opt/rustup/bin/cargo" ]; then
   RUSTUP_CARGO_BIN="/opt/homebrew/opt/rustup/bin"
 fi
+# `urlpattern` (transitive via tauri-utils) ships its own rust-toolchain.toml
+# pinning 1.87.0; keep the repo's stable for every cargo invocation.
+export RUSTUP_TOOLCHAIN="${RUSTUP_TOOLCHAIN:-stable}"
 
 echo "==> regenerating gen/apple (app=$APP_NAME) via vendored CLI init..."
 rm -rf "$GEN"
