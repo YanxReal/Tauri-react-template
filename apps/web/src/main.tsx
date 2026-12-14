@@ -49,10 +49,11 @@ if (!root) throw new Error("Root element not found")
 
 createRoot(root).render(
   <StrictMode>
-    <AppProviders>
-      <ErrorBoundary>
+    {/* Outside AppProviders so a provider crash is caught too. */}
+    <ErrorBoundary>
+      <AppProviders>
         <App />
-      </ErrorBoundary>
-    </AppProviders>
+      </AppProviders>
+    </ErrorBoundary>
   </StrictMode>
 )

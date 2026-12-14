@@ -298,6 +298,13 @@ Windows is frameless again (`tauri.windows.conf.json:12` → `decorations: false
 - **Docs/skills audit**: current version/path claims, test counts and vendor references updated; the v3 roadmap now matches `3.0.0-alpha.7` (Dec 2026; MSRV 1.95 + edition 2024 verified in the crate); Linux-box facts checked against the running box (Ubuntu 26.04, Cinnamon/X11, Node 24 while the repo pins 26); EN/ES parity kept.
 - `TEMPLATE_VERSION` → `v0.2.3`. Verified: `make ci-frontend`/`ci-rust`, 131 vendor tests, iOS/Windows/Android target checks, Xcode regen (RUSTUP_TOOLCHAIN phase, deterministic icons), Linux box build + launch, macOS bundle smoke.
 
+### Template v0.2.4 — resilient error fallback
+
+- **`ErrorBoundary` now wraps `AppProviders`** (`main.tsx`): provider crashes are caught too. Uncaught `error`/`unhandledrejection` events are promoted to the same fallback (details stay in the console).
+- **The fallback keeps the window usable**: 52px drag band on macOS and the 44px app-drawn titlebar + `WindowControls` on Windows/Linux, so a crash never leaves a frameless window unmovable/unclosable. **Try again** resets the boundary; **Reload** restarts the webview. No toast system is mounted.
+- `error.retry` added to EN/ES; tests cover fallback, provider crash, global error and retry (22 web + 2 UI). Verified with a real render crash + drag: the window moved from `(200,37)` to `(350,55)`.
+- `TEMPLATE_VERSION` → `v0.2.4`. Frontend gates green (`typecheck`, `lint`, `test`, `build`).
+
 ## Lessons for future changes
 
 - If you see `// HuLa fix`, that line survived multiple platform bugs. Read the commit before touching it.

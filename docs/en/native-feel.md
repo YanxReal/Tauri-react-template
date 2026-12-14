@@ -16,6 +16,8 @@ Derived from commit `c9ae1a4`:
 
 Mobile (iOS long-press menu, Android) relies on the same CSS/JS (`touch-action: pan-x pan-y` kills double-tap zoom on iOS).
 
+**Error fallback:** the global `ErrorBoundary` keeps the window draggable/closable while it is shown — 52px drag band on macOS; 44px app titlebar + caption buttons on Windows/Linux (`error-boundary.tsx`). A crash must never leave a frameless window unmovable.
+
 ## macOS — traffic lights (live-resize without flicker)
 
 Reference: `wry#1747`, `tauri#13044`. `titleBarStyle: Overlay` + `hiddenTitle` leaves the webview **under** the traffic lights. AppKit resets buttons to `12px` native on every layout pass (`setContentView:`, webview load, `NSWindowDidResize`, `NSViewFrameDidChange`), and `drawRect:` in `WryWebViewParent` isn't enough. On macOS 26 the race is worse.

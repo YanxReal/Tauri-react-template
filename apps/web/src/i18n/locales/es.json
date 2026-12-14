@@ -65,6 +65,7 @@
   "error": {
     "title": "Algo salió mal",
     "body": "La interfaz encontró un error inesperado. Recarga para continuar.",
+    "retry": "Reintentar",
     "reload": "Recargar"
   }
 }

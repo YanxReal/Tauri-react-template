@@ -16,6 +16,8 @@ Derivados del commit `c9ae1a4`:
 
 Móvil (menú long-press iOS, Android) usa las mismas reglas CSS/JS (`touch-action: pan-x pan-y` mata el double-tap zoom en iOS).
 
+**Fallback de error:** el `ErrorBoundary` global mantiene la ventana arrastrable/cerrable mientras se muestra — banda de 52px en macOS; titlebar de 44px + caption buttons en Windows/Linux (`error-boundary.tsx`). Un crash nunca debe dejar una ventana frameless sin poder moverse.
+
 ## macOS — traffic lights (live-resize sin flicker)
 
 Referencia: `wry#1747`, `tauri#13044`. `titleBarStyle: Overlay` + `hiddenTitle` deja el webview **debajo** de los traffic lights. AppKit los resetea a `12px` nativos en cada pase de layout (`setContentView:`, carga del webview, `NSWindowDidResize`, `NSViewFrameDidChange`), y `drawRect:` en `WryWebViewParent` no basta. En macOS 26 el race es peor.

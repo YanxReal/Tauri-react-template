@@ -1,6 +1,6 @@
 # Frontend (`apps/web`)
 
-> **Audiencia:** devs web — React 19 + Vite 8 + TypeScript 5.9 estricto + shadcn/Base UI. Fuente en `apps/web/src`.
+> **Audiencia:** devs web — React 19 + Vite 8 + TypeScript 7.0 estricto + shadcn/Base UI. Fuente en `apps/web/src`.
 
 ## App shell
 
@@ -11,8 +11,9 @@
 - `Header` — nav, toggle de idioma, toggle de tema, `GlassControls` (vibrancy + tarjetas glass, dos switches independientes); renderiza `WindowControls` en Win/Linux.
 - `Hero` / `Features` — secciones de marketing, keys i18n.
 - Sección `status` — demo de `invoke("greet")` con traducción ES (`App.tsx:37`) y fallback glass-vs-sólido (`effectiveGlass`, `App.tsx:26`).
+- `ErrorBoundary` (`error-boundary.tsx`) es la única superficie de error: un fallo de render/provider o un `error`/`unhandledrejection` no capturado muestra un fallback `role=alert` a pantalla completa con **Reintentar** (resetea el boundary) y **Recargar**. El fallback mantiene la ventana usable: banda de arrastre de 52px en macOS y titlebar de 44px + `WindowControls` en Win/Linux. No hay sistema de toasts montado.
 
-`main.tsx:1` arranca los providers (anidados `Theme → Vibrancy → GlassCards → App`, compuestos una sola vez en `app-providers.tsx:14` — también los usa `App.test.tsx`) más la config [i18n](./i18n.md) y `globals.css`. `TitleBar` monta las clases `html.titlebar*` (ver [Estilos](./styling.md)).
+`main.tsx:1` arranca el stack de providers (anidados `Theme → Vibrancy → GlassCards → App`, compuestos una sola vez en `app-providers.tsx:14` — también los usa `App.test.tsx`) envuelto por el `ErrorBoundary` global (`main.tsx:53`), más la config [i18n](./i18n.md) y `globals.css`. `TitleBar` monta las clases `html.titlebar*` (ver [Estilos](./styling.md)).
 
 Guards nativos en `main.tsx:21`: `dragstart` → bloqueado, `ctrl/meta + wheel` → bloqueado (zoom lock), externos `a[href^=http]` → `openUrl` vía `plugin-opener` (nunca dentro del webview).
 
@@ -35,7 +36,7 @@ Personaliza en `packages/ui/src/components/*`. `components.json` apunta `aliases
 
 ## Estado y libs UI
 
-Iconos `lucide-react`; primitivas `@base-ui/react` + `radix-ui`; `framer-motion`, `recharts`, `embla-carousel`, `react-day-picker`, `zod`, `cmdk` (ver `packages/ui/package.json:12`).
+Iconos `lucide-react`; primitivas `@base-ui/react` + `radix-ui`; `framer-motion`, `recharts`, `embla-carousel`, `react-day-picker`, `cmdk` (ver `packages/ui/package.json:12`).
 
 ## Testing
 

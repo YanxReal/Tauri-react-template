@@ -65,6 +65,7 @@
   "error": {
     "title": "Something went wrong",
     "body": "The interface hit an unexpected error. Reload to continue.",
+    "retry": "Try again",
     "reload": "Reload"
   }
 }
